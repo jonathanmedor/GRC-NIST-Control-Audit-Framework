@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "grc-nist-control-audit-framework"
+version = "0.1.0"
+description = "Structured compliance and control assessment framework mapping enterprise IT controls to NIST CSF 2.0 and CIS Controls v8."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+keywords = ["cybersecurity", "grc", "nist-csf", "cis-controls", "compliance", "audit", "risk-scoring"]
+
+[project.scripts]
+nist-audit = "nist_audit_framework.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
