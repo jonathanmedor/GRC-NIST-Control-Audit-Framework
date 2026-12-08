@@ -1,0 +1,818 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>NIST CSF 2.0 &amp; CIS v8 Compliance Dashboard</title>
+<style>
+  :root {
+    --bg: #0f172a; --surface: #1e293b; --surface-2: #0b1220; --border: #334155;
+    --text: #f8fafc; --muted: #94a3b8; --accent: #38bdf8;
+    --crit: #ef4444; --high: #f97316; --med: #eab308; --low: #3b82f6; --ok: #10b981;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.5; }
+  .container { max-width: 1360px; margin: 0 auto; padding: 28px 24px 48px; }
+  header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px; border-bottom: 1px solid var(--border); padding-bottom: 18px; margin-bottom: 24px; }
+  h1 { margin: 0; font-size: 1.65rem; letter-spacing: -0.02em; }
+  .meta-line { color: var(--muted); font-size: 0.9rem; margin-top: 4px; }
+  .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 14px; margin-bottom: 24px; }
+  .kpi { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 16px 18px; }
+  .kpi-label { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
+  .kpi-value { font-size: 1.7rem; font-weight: 700; margin-top: 4px; }
+  .kpi-sub { font-size: 0.8rem; color: var(--muted); margin-top: 2px; }
+  .panel-grid { display: grid; grid-template-columns: 2fr 1fr; gap: 18px; margin-bottom: 26px; }
+  @media (max-width: 960px) { .panel-grid { grid-template-columns: 1fr; } }
+  .panel { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 18px 20px; }
+  .panel h2 { margin: 0 0 14px; font-size: 1.05rem; }
+  .fn-row { display: grid; grid-template-columns: 2.2fr 2fr 56px; align-items: center; gap: 12px; margin-bottom: 10px; font-size: 0.88rem; }
+  .fn-code { display: inline-block; width: 32px; text-align: center; font-weight: 700; background: var(--surface-2); border: 1px solid var(--border); border-radius: 4px; margin-right: 6px; color: var(--accent); }
+  .fn-meta { color: var(--muted); font-size: 0.78rem; margin-left: 6px; }
+  .bar-track { height: 10px; background: var(--surface-2); border-radius: 999px; overflow: hidden; border: 1px solid var(--border); }
+  .bar-fill { height: 100%; border-radius: 999px; }
+  .fn-pct { text-align: right; font-weight: 600; }
+  .ig-grid { display: grid; gap: 10px; }
+  .ig-pill { background: var(--surface-2); border: 1px solid var(--border); border-radius: 8px; padding: 12px 14px; display: flex; justify-content: space-between; align-items: center; }
+  .ig-title { font-weight: 700; color: var(--accent); }
+  .ig-val { font-size: 1.25rem; font-weight: 700; }
+  .ig-sub { font-size: 0.78rem; color: var(--muted); }
+  .tabs { display: flex; gap: 8px; margin-bottom: 14px; }
+  .tab-btn { background: var(--surface); color: var(--muted); border: 1px solid var(--border); padding: 9px 16px; border-radius: 8px; cursor: pointer; font-weight: 600; }
+  .tab-btn.active { background: var(--accent); color: #0f172a; border-color: var(--accent); }
+  .controls-bar { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; }
+  .controls-bar input, .controls-bar select { background: var(--surface); color: var(--text); border: 1px solid var(--border); border-radius: 7px; padding: 8px 12px; font-size: 0.88rem; }
+  .controls-bar input { flex: 1; min-width: 220px; }
+  .table-wrap { overflow-x: auto; background: var(--surface); border: 1px solid var(--border); border-radius: 10px; }
+  table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
+  th, td { padding: 11px 12px; text-align: left; border-bottom: 1px solid var(--border); vertical-align: top; }
+  th { background: var(--surface-2); color: var(--muted); font-size: 0.76rem; text-transform: uppercase; letter-spacing: 0.05em; position: sticky; top: 0; }
+  tr:hover td { background: rgba(56, 189, 248, 0.05); }
+  code { background: var(--surface-2); padding: 2px 5px; border-radius: 4px; font-size: 0.82rem; color: #e2e8f0; }
+  .subtext { color: var(--muted); font-size: 0.78rem; margin-top: 2px; }
+  .muted { color: var(--muted); }
+  .num { white-space: nowrap; }
+  .badge { display: inline-block; padding: 3px 9px; border-radius: 999px; font-size: 0.76rem; font-weight: 700; }
+  .badge-critical { background: rgba(239,68,68,0.18); color: #fca5a5; border: 1px solid var(--crit); }
+  .badge-high { background: rgba(249,115,22,0.18); color: #fdba74; border: 1px solid var(--high); }
+  .badge-medium { background: rgba(234,179,8,0.18); color: #fde047; border: 1px solid var(--med); }
+  .badge-low { background: rgba(59,130,246,0.18); color: #93c5fd; border: 1px solid var(--low); }
+  .badge-compliant { background: rgba(16,185,129,0.18); color: #6ee7b7; border: 1px solid var(--ok); }
+  .flag-chip { display: inline-block; margin: 0 4px 4px 0; padding: 2px 7px; border-radius: 4px; font-size: 0.74rem; background: rgba(245,158,11,0.16); color: #fcd34d; border: 1px solid rgba(245,158,11,0.45); }
+  .hidden { display: none; }
+  footer { margin-top: 24px; color: var(--muted); font-size: 0.8rem; text-align: center; }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <div>
+      <h1>NIST CSF 2.0 &amp; CIS Controls v8 Compliance Dashboard</h1>
+      <div class="meta-line">Assessment Date: <code>2026-12-08</code> &middot; Scope: <code>ALL</code> &middot; Evidence Max Age: <code>180 days</code></div>
+    </div>
+    <div class="meta-line">GRC-NIST-Control-Audit-Framework</div>
+  </header>
+
+  <section class="kpi-grid">
+    <div class="kpi">
+      <div class="kpi-label">Overall Compliance</div>
+      <div class="kpi-value" style="color: var(--accent);">60.2%</div>
+      <div class="kpi-sub">24 baseline controls assessed</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">Average Maturity</div>
+      <div class="kpi-value">2.33 <span style="font-size:0.95rem;color:var(--muted);">/ 4.00</span></div>
+      <div class="kpi-sub">4 fully compliant controls</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">Avg Residual Risk</div>
+      <div class="kpi-value">23.2 <span style="font-size:0.95rem;color:var(--muted);">/ 100</span></div>
+      <div class="kpi-sub">Down from 61.0 inherent (62.0% reduction)</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">Open POA&amp;M Items</div>
+      <div class="kpi-value" style="color: var(--high);">20</div>
+      <div class="kpi-sub">Crit: 1 &middot; High: 3 &middot; Med: 9 &middot; Low: 7</div>
+    </div>
+  </section>
+
+  <section class="panel-grid">
+    <div class="panel">
+      <h2>NIST CSF 2.0 Function Readiness</h2>
+      
+            <div class="fn-row">
+              <div class="fn-label">
+                <span class="fn-code">GV</span>
+                <span>Govern</span>
+                <span class="fn-meta">(1/4 compliant · Mat 2.25/4 · Risk 29.4)</span>
+              </div>
+              <div class="bar-track">
+                <div class="bar-fill" style="width:58.8%; background:#f59e0b;"></div>
+              </div>
+              <div class="fn-pct">58.8%</div>
+            </div>
+            
+            <div class="fn-row">
+              <div class="fn-label">
+                <span class="fn-code">ID</span>
+                <span>Identify</span>
+                <span class="fn-meta">(0/4 compliant · Mat 2.25/4 · Risk 23.4)</span>
+              </div>
+              <div class="bar-track">
+                <div class="bar-fill" style="width:61.3%; background:#f59e0b;"></div>
+              </div>
+              <div class="fn-pct">61.3%</div>
+            </div>
+            
+            <div class="fn-row">
+              <div class="fn-label">
+                <span class="fn-code">PR</span>
+                <span>Protect</span>
+                <span class="fn-meta">(1/4 compliant · Mat 2.75/4 · Risk 21.9)</span>
+              </div>
+              <div class="bar-track">
+                <div class="bar-fill" style="width:62.5%; background:#f59e0b;"></div>
+              </div>
+              <div class="fn-pct">62.5%</div>
+            </div>
+            
+            <div class="fn-row">
+              <div class="fn-label">
+                <span class="fn-code">DE</span>
+                <span>Detect</span>
+                <span class="fn-meta">(1/4 compliant · Mat 2.50/4 · Risk 18.8)</span>
+              </div>
+              <div class="bar-track">
+                <div class="bar-fill" style="width:65.0%; background:#f59e0b;"></div>
+              </div>
+              <div class="fn-pct">65.0%</div>
+            </div>
+            
+            <div class="fn-row">
+              <div class="fn-label">
+                <span class="fn-code">RS</span>
+                <span>Respond</span>
+                <span class="fn-meta">(0/4 compliant · Mat 2.00/4 · Risk 21.4)</span>
+              </div>
+              <div class="bar-track">
+                <div class="bar-fill" style="width:55.0%; background:#f59e0b;"></div>
+              </div>
+              <div class="fn-pct">55.0%</div>
+            </div>
+            
+            <div class="fn-row">
+              <div class="fn-label">
+                <span class="fn-code">RC</span>
+                <span>Recover</span>
+                <span class="fn-meta">(1/4 compliant · Mat 2.25/4 · Risk 24.4)</span>
+              </div>
+              <div class="bar-track">
+                <div class="bar-fill" style="width:58.8%; background:#f59e0b;"></div>
+              </div>
+              <div class="fn-pct">58.8%</div>
+            </div>
+            
+    </div>
+    <div class="panel">
+      <h2>CIS v8 Implementation Groups</h2>
+      <div class="ig-grid">
+        
+            <div class="ig-pill">
+              <div class="ig-title">CIS IG1</div>
+              <div class="ig-val">73.0%</div>
+              <div class="ig-sub">10 controls · Avg Risk 16.7</div>
+            </div>
+            
+            <div class="ig-pill">
+              <div class="ig-title">CIS IG2</div>
+              <div class="ig-val">50.5%</div>
+              <div class="ig-sub">11 controls · Avg Risk 30.5</div>
+            </div>
+            
+            <div class="ig-pill">
+              <div class="ig-title">CIS IG3</div>
+              <div class="ig-val">53.3%</div>
+              <div class="ig-sub">3 controls · Avg Risk 18.2</div>
+            </div>
+            
+      </div>
+    </div>
+  </section>
+
+  <div class="tabs">
+    <button class="tab-btn active" onclick="switchTab('controls', this)">Control Assessment Matrix (24)</button>
+    <button class="tab-btn" onclick="switchTab('poam', this)">Prioritized POA&amp;M Plan (20)</button>
+  </div>
+
+  <div class="controls-bar">
+    <input id="searchInput" type="search" placeholder="Search by Control ID, NIST CSF, CIS, 800-53, ISO 27001, owner, or flag..." oninput="applyFilters()" />
+    <select id="fnFilter" onchange="applyFilters()">
+      <option value="">All NIST Functions</option>
+      <option value="GV">GV — Govern</option>
+      <option value="ID">ID — Identify</option>
+      <option value="PR">PR — Protect</option>
+      <option value="DE">DE — Detect</option>
+      <option value="RS">RS — Respond</option>
+      <option value="RC">RC — Recover</option>
+    </select>
+    <select id="tierFilter" onchange="applyFilters()">
+      <option value="">All Risk Tiers</option>
+      <option value="Critical">Critical</option>
+      <option value="High">High</option>
+      <option value="Medium">Medium</option>
+      <option value="Low">Low</option>
+      <option value="Compliant">Compliant</option>
+    </select>
+    <select id="igFilter" onchange="applyFilters()">
+      <option value="">All CIS IGs</option>
+      <option value="IG1">IG1</option>
+      <option value="IG2">IG2</option>
+      <option value="IG3">IG3</option>
+    </select>
+  </div>
+
+  <div id="tab-controls" class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Control</th>
+          <th>Title &amp; Notes</th>
+          <th>NIST CSF / CIS v8</th>
+          <th>Crosswalk</th>
+          <th>Status</th>
+          <th>Evidence &amp; Owner</th>
+          <th>Risk (Inh &rarr; Res)</th>
+          <th>Risk Tier</th>
+          <th>Audit Flags</th>
+        </tr>
+      </thead>
+      <tbody id="controlsBody">
+        
+            <tr data-fn="GV" data-tier="Compliant" data-ig="IG1" data-search="ctl-gv-01 cybersecurity governance policy &amp; charter gv.oc-01 cis 14.1 pm-1 pl-1 a.5.1 ciso office verified ">
+              <td><code>CTL-GV-01</code></td>
+              <td><strong>Cybersecurity Governance Policy &amp; Charter</strong><div class="subtext">Board-ratified policy signed Oct 2026</div></td>
+              <td><code>GV.OC-01</code><div class="subtext">CIS 14.1 (IG1)</div></td>
+              <td><div class="subtext">800-53: PM-1, PL-1</div><div class="subtext">ISO: A.5.1</div></td>
+              <td>Verified<div class="subtext">Maturity 4/4</div></td>
+              <td>EVD-2026-001_InfoSec_Policy_v4.pdf<div class="subtext">Owner: CISO Office</div></td>
+              <td class="num">48.0 &rarr; <strong>0.0</strong></td>
+              <td><span class="badge badge-compliant">Compliant</span></td>
+              <td><span class="muted">—</span></td>
+            </tr>
+            
+            <tr data-fn="GV" data-tier="Medium" data-ig="IG2" data-search="ctl-gv-02 enterprise risk management &amp; risk register gv.rm-01 cis 17.1 ra-1 pm-9 a.5.2 grc team partial ">
+              <td><code>CTL-GV-02</code></td>
+              <td><strong>Enterprise Risk Management &amp; Risk Register</strong><div class="subtext">Spreadsheet register exists; lacks quarterly exec sign-off</div></td>
+              <td><code>GV.RM-01</code><div class="subtext">CIS 17.1 (IG2)</div></td>
+              <td><div class="subtext">800-53: RA-1, PM-9</div><div class="subtext">ISO: A.5.2</div></td>
+              <td>Partial<div class="subtext">Maturity 2/4</div></td>
+              <td>EVD-2026-002_Risk_Register_Draft.xlsx<div class="subtext">Owner: GRC Team</div></td>
+              <td class="num">64.0 &rarr; <strong>32.0</strong></td>
+              <td><span class="badge badge-medium">Medium</span></td>
+              <td><span class="muted">—</span></td>
+            </tr>
+            
+            <tr data-fn="GV" data-tier="Low" data-ig="IG1" data-search="ctl-gv-03 cybersecurity roles, responsibilities &amp; authorities gv.rr-02 cis 17.2 pm-2 ps-2 a.5.2 a.5.3 it governance implemented ">
+              <td><code>CTL-GV-03</code></td>
+              <td><strong>Cybersecurity Roles, Responsibilities &amp; Authorities</strong><div class="subtext">RACI published on intranet; annual refresh scheduled</div></td>
+              <td><code>GV.RR-02</code><div class="subtext">CIS 17.2 (IG1)</div></td>
+              <td><div class="subtext">800-53: PM-2, PS-2</div><div class="subtext">ISO: A.5.2, A.5.3</div></td>
+              <td>Implemented<div class="subtext">Maturity 3/4</div></td>
+              <td>EVD-2026-003_Security_RACI_2026.pdf<div class="subtext">Owner: IT Governance</div></td>
+              <td class="num">36.0 &rarr; <strong>5.4</strong></td>
+              <td><span class="badge badge-low">Low</span></td>
+              <td><span class="muted">—</span></td>
+            </tr>
+            
+            <tr data-fn="GV" data-tier="Critical" data-ig="IG2" data-search="ctl-gv-04 third-party &amp; supply chain risk management gv.sc-06 cis 15.2 sr-2 sa-9 a.5.19 a.5.20 procurement &amp; grc not implemented ">
+              <td><code>CTL-GV-04</code></td>
+              <td><strong>Third-Party &amp; Supply Chain Risk Management</strong><div class="subtext">No formal Tier-1 vendor security review or SOC 2 tracking</div></td>
+              <td><code>GV.SC-06</code><div class="subtext">CIS 15.2 (IG2)</div></td>
+              <td><div class="subtext">800-53: SR-2, SA-9</div><div class="subtext">ISO: A.5.19, A.5.20</div></td>
+              <td>Not Implemented<div class="subtext">Maturity 0/4</div></td>
+              <td><span class="muted">None</span><div class="subtext">Owner: Procurement &amp; GRC</div></td>
+              <td class="num">80.0 &rarr; <strong>80.0</strong></td>
+              <td><span class="badge badge-critical">Critical</span></td>
+              <td><span class="muted">—</span></td>
+            </tr>
+            
+            <tr data-fn="ID" data-tier="Low" data-ig="IG1" data-search="ctl-id-01 enterprise hardware asset inventory id.am-01 cis 1.1 cm-8 a.5.9 it infrastructure implemented ">
+              <td><code>CTL-ID-01</code></td>
+              <td><strong>Enterprise Hardware Asset Inventory</strong><div class="subtext">96% workstation/server coverage via automated MDM+cloud sync</div></td>
+              <td><code>ID.AM-01</code><div class="subtext">CIS 1.1 (IG1)</div></td>
+              <td><div class="subtext">800-53: CM-8</div><div class="subtext">ISO: A.5.9</div></td>
+              <td>Implemented<div class="subtext">Maturity 3/4</div></td>
+              <td>EVD-2026-005_CMDB_Reconciliation.csv<div class="subtext">Owner: IT Infrastructure</div></td>
+              <td class="num">64.0 &rarr; <strong>9.6</strong></td>
+              <td><span class="badge badge-low">Low</span></td>
+              <td><span class="muted">—</span></td>
+            </tr>
+            
+            <tr data-fn="ID" data-tier="Medium" data-ig="IG1" data-search="ctl-id-02 authorized software &amp; saas inventory id.am-02 cis 2.1 cm-8 cm-7 a.5.9 a.8.19 it operations partial ">
+              <td><code>CTL-ID-02</code></td>
+              <td><strong>Authorized Software &amp; SaaS Inventory</strong><div class="subtext">Workstations inventoried; Linux server packages partially tracked</div></td>
+              <td><code>ID.AM-02</code><div class="subtext">CIS 2.1 (IG1)</div></td>
+              <td><div class="subtext">800-53: CM-8, CM-7</div><div class="subtext">ISO: A.5.9, A.8.19</div></td>
+              <td>Partial<div class="subtext">Maturity 2/4</div></td>
+              <td>EVD-2026-006_Software_Inventory_Q3.csv<div class="subtext">Owner: IT Operations</div></td>
+              <td class="num">48.0 &rarr; <strong>24.0</strong></td>
+              <td><span class="badge badge-medium">Medium</span></td>
+              <td><span class="muted">—</span></td>
+            </tr>
+            
+            <tr data-fn="ID" data-tier="High" data-ig="IG1" data-search="ctl-id-03 data classification &amp; sensitive data mapping id.am-07 cis 3.1 ra-2 mp-3 a.5.12 a.5.13 data governance ad hoc ">
+              <td><code>CTL-ID-03</code></td>
+              <td><strong>Data Classification &amp; Sensitive Data Mapping</strong><div class="subtext">Draft classification tiers exist but repositories are untagged</div></td>
+              <td><code>ID.AM-07</code><div class="subtext">CIS 3.1 (IG1)</div></td>
+              <td><div class="subtext">800-53: RA-2, MP-3</div><div class="subtext">ISO: A.5.12, A.5.13</div></td>
+              <td>Ad Hoc<div class="subtext">Maturity 1/4</div></td>
+              <td><span class="muted">None</span><div class="subtext">Owner: Data Governance</div></td>
+              <td class="num">64.0 &rarr; <strong>48.0</strong></td>
+              <td><span class="badge badge-high">High</span></td>
+              <td><span class="muted">—</span></td>
+            </tr>
+            
+            <tr data-fn="ID" data-tier="Low" data-ig="IG2" data-search="ctl-id-04 continuous vulnerability scanning &amp; prioritization id.ra-01 cis 7.5 ra-5 a.8.8 secops implemented ">
+              <td><code>CTL-ID-04</code></td>
+              <td><strong>Continuous Vulnerability Scanning &amp; Prioritization</strong><div class="subtext">Weekly authenticated scans active; 30-day SLA enforced</div></td>
+              <td><code>ID.RA-01</code><div class="subtext">CIS 7.5 (IG2)</div></td>
+              <td><div class="subtext">800-53: RA-5</div><div class="subtext">ISO: A.8.8</div></td>
+              <td>Implemented<div class="subtext">Maturity 3/4</div></td>
+              <td>EVD-2026-008_Vuln_Scan_Nov2026.pdf<div class="subtext">Owner: SecOps</div></td>
+              <td class="num">80.0 &rarr; <strong>12.0</strong></td>
+              <td><span class="badge badge-low">Low</span></td>
+              <td><span class="muted">—</span></td>
+            </tr>
+            
+            <tr data-fn="PR" data-tier="Compliant" data-ig="IG1" data-search="ctl-pr-01 multi-factor authentication (mfa) enforcement pr.aa-03 cis 6.5 ia-2(1) ia-2(2) a.8.5 iam team verified ">
+              <td><code>CTL-PR-01</code></td>
+              <td><strong>Multi-Factor Authentication (MFA) Enforcement</strong><div class="subtext">100% FIDO2/TOTP MFA enforced across SSO and VPN</div></td>
+              <td><code>PR.AA-03</code><div class="subtext">CIS 6.5 (IG1)</div></td>
+              <td><div class="subtext">800-53: IA-2(1), IA-2(2)</div><div class="subtext">ISO: A.8.5</div></td>
+              <td>Verified<div class="subtext">Maturity 4/4</div></td>
+              <td>EVD-2026-009_IdP_MFA_Policy_Export.json<div class="subtext">Owner: IAM Team</div></td>
+              <td class="num">100.0 &rarr; <strong>0.0</strong></td>
+              <td><span class="badge badge-compliant">Compliant</span></td>
+              <td><span class="muted">—</span></td>
+            </tr>
+            
+            <tr data-fn="PR" data-tier="Medium" data-ig="IG2" data-search="ctl-pr-02 least privilege &amp; periodic user access reviews pr.aa-05 cis 6.8 ac-2 ac-6 a.5.15 a.5.18 iam &amp; grc partial compensating control applied">
+              <td><code>CTL-PR-02</code></td>
+              <td><strong>Least Privilege &amp; Periodic User Access Reviews</strong><div class="subtext">Automated UAR covers Finance/ERP; engineering cloud roles pending</div></td>
+              <td><code>PR.AA-05</code><div class="subtext">CIS 6.8 (IG2)</div></td>
+              <td><div class="subtext">800-53: AC-2, AC-6</div><div class="subtext">ISO: A.5.15, A.5.18</div></td>
+              <td>Partial<div class="subtext">Maturity 2/4</div></td>
+              <td>EVD-2026-010_Q3_UAR_Summary.pdf<div class="subtext">Owner: IAM &amp; GRC</div></td>
+              <td class="num">80.0 &rarr; <strong>32.0</strong></td>
+              <td><span class="badge badge-medium">Medium</span></td>
+              <td><span class="flag-chip">Compensating Control Applied</span></td>
+            </tr>
+            
+            <tr data-fn="PR" data-tier="Medium" data-ig="IG2" data-search="ctl-pr-03 encryption at rest &amp; in transit pr.ds-01 cis 3.10 sc-8 sc-28 a.8.24 cloud engineering implemented unverified claim">
+              <td><code>CTL-PR-03</code></td>
+              <td><strong>Encryption at Rest &amp; in Transit</strong><div class="subtext">Team asserts AES-256 and TLS 1.2+ active; audit evidence not yet uploaded</div></td>
+              <td><code>PR.DS-01</code><div class="subtext">CIS 3.10 (IG2)</div></td>
+              <td><div class="subtext">800-53: SC-8, SC-28</div><div class="subtext">ISO: A.8.24</div></td>
+              <td>Implemented<div class="subtext">Maturity 3/4</div></td>
+              <td><span class="muted">None</span><div class="subtext">Owner: Cloud Engineering</div></td>
+              <td class="num">60.0 &rarr; <strong>30.0</strong></td>
+              <td><span class="badge badge-medium">Medium</span></td>
+              <td><span class="flag-chip">Unverified Claim</span></td>
+            </tr>
+            
+            <tr data-fn="PR" data-tier="Medium" data-ig="IG2" data-search="ctl-pr-04 network segmentation &amp; baseline hardening pr.ir-01 cis 12.2 sc-7 cm-6 a.8.22 a.8.9 network engineering partial compensating control applied">
+              <td><code>CTL-PR-04</code></td>
+              <td><strong>Network Segmentation &amp; Baseline Hardening</strong><div class="subtext">DMZ segmented; legacy flat subnet remains in Branch-B</div></td>
+              <td><code>PR.IR-01</code><div class="subtext">CIS 12.2 (IG2)</div></td>
+              <td><div class="subtext">800-53: SC-7, CM-6</div><div class="subtext">ISO: A.8.22, A.8.9</div></td>
+              <td>Partial<div class="subtext">Maturity 2/4</div></td>
+              <td>EVD-2026-012_Firewall_VLAN_Review.pdf<div class="subtext">Owner: Network Engineering</div></td>
+              <td class="num">64.0 &rarr; <strong>25.6</strong></td>
+              <td><span class="badge badge-medium">Medium</span></td>
+              <td><span class="flag-chip">Compensating Control Applied</span></td>
+            </tr>
+            
+            <tr data-fn="DE" data-tier="Low" data-ig="IG1" data-search="ctl-de-01 centralized audit log collection &amp; retention de.cm-01 cis 8.2 au-2 au-6 au-11 a.8.15 secops implemented stale evidence">
+              <td><code>CTL-DE-01</code></td>
+              <td><strong>Centralized Audit Log Collection &amp; Retention</strong><div class="subtext">Syslog and AD logs ingested; evidence older than 180 days needs refresh</div></td>
+              <td><code>DE.CM-01</code><div class="subtext">CIS 8.2 (IG1)</div></td>
+              <td><div class="subtext">800-53: AU-2, AU-6, AU-11</div><div class="subtext">ISO: A.8.15</div></td>
+              <td>Implemented<div class="subtext">Maturity 3/4</div></td>
+              <td>EVD-2026-013_SIEM_Ingest_Health.png<div class="subtext">Owner: SecOps</div></td>
+              <td class="num">64.0 &rarr; <strong>16.0</strong></td>
+              <td><span class="badge badge-low">Low</span></td>
+              <td><span class="flag-chip">Stale Evidence</span></td>
+            </tr>
+            
+            <tr data-fn="DE" data-tier="Compliant" data-ig="IG1" data-search="ctl-de-02 endpoint detection &amp; response (edr) coverage de.cm-09 cis 10.1 si-3 si-4 a.8.7 secops verified ">
+              <td><code>CTL-DE-02</code></td>
+              <td><strong>Endpoint Detection &amp; Response (EDR) Coverage</strong><div class="subtext">99.2% active EDR coverage with tamper protection enabled</div></td>
+              <td><code>DE.CM-09</code><div class="subtext">CIS 10.1 (IG1)</div></td>
+              <td><div class="subtext">800-53: SI-3, SI-4</div><div class="subtext">ISO: A.8.7</div></td>
+              <td>Verified<div class="subtext">Maturity 4/4</div></td>
+              <td>EVD-2026-014_EDR_Coverage_Report.csv<div class="subtext">Owner: SecOps</div></td>
+              <td class="num">80.0 &rarr; <strong>0.0</strong></td>
+              <td><span class="badge badge-compliant">Compliant</span></td>
+              <td><span class="muted">—</span></td>
+            </tr>
+            
+            <tr data-fn="DE" data-tier="Medium" data-ig="IG2" data-search="ctl-de-03 siem correlation rules &amp; anomaly alerting de.ae-02 cis 8.11 si-4 au-6(3) a.8.16 secops partial ">
+              <td><code>CTL-DE-03</code></td>
+              <td><strong>SIEM Correlation Rules &amp; Anomaly Alerting</strong><div class="subtext">Core auth rules live; lateral movement detections in backlog</div></td>
+              <td><code>DE.AE-02</code><div class="subtext">CIS 8.11 (IG2)</div></td>
+              <td><div class="subtext">800-53: SI-4, AU-6(3)</div><div class="subtext">ISO: A.8.16</div></td>
+              <td>Partial<div class="subtext">Maturity 2/4</div></td>
+              <td>EVD-2026-015_SIEM_Rules_Catalog.json<div class="subtext">Owner: SecOps</div></td>
+              <td class="num">64.0 &rarr; <strong>32.0</strong></td>
+              <td><span class="badge badge-medium">Medium</span></td>
+              <td><span class="muted">—</span></td>
+            </tr>
+            
+            <tr data-fn="DE" data-tier="Medium" data-ig="IG3" data-search="ctl-de-04 continuous threat intelligence &amp; detection tuning de.ae-06 cis 13.7 pm-16 si-4 a.5.7 threat intel / secops ad hoc ">
+              <td><code>CTL-DE-04</code></td>
+              <td><strong>Continuous Threat Intelligence &amp; Detection Tuning</strong><div class="subtext">Ad-hoc IOC lookups only; no scheduled purple-team testing</div></td>
+              <td><code>DE.AE-06</code><div class="subtext">CIS 13.7 (IG3)</div></td>
+              <td><div class="subtext">800-53: PM-16, SI-4</div><div class="subtext">ISO: A.5.7</div></td>
+              <td>Ad Hoc<div class="subtext">Maturity 1/4</div></td>
+              <td><span class="muted">None</span><div class="subtext">Owner: Threat Intel / SecOps</div></td>
+              <td class="num">36.0 &rarr; <strong>27.0</strong></td>
+              <td><span class="badge badge-medium">Medium</span></td>
+              <td><span class="muted">—</span></td>
+            </tr>
+            
+            <tr data-fn="RS" data-tier="Low" data-ig="IG2" data-search="ctl-rs-01 incident response plan &amp; runbooks rs.ma-01 cis 17.4 ir-1 ir-8 a.5.24 a.5.26 incident response implemented ">
+              <td><code>CTL-RS-01</code></td>
+              <td><strong>Incident Response Plan &amp; Runbooks</strong><div class="subtext">IRP and ransomware/BEC playbooks updated Q3 2026</div></td>
+              <td><code>RS.MA-01</code><div class="subtext">CIS 17.4 (IG2)</div></td>
+              <td><div class="subtext">800-53: IR-1, IR-8</div><div class="subtext">ISO: A.5.24, A.5.26</div></td>
+              <td>Implemented<div class="subtext">Maturity 3/4</div></td>
+              <td>EVD-2026-017_IRP_v3.2.pdf<div class="subtext">Owner: Incident Response</div></td>
+              <td class="num">60.0 &rarr; <strong>9.0</strong></td>
+              <td><span class="badge badge-low">Low</span></td>
+              <td><span class="muted">—</span></td>
+            </tr>
+            
+            <tr data-fn="RS" data-tier="High" data-ig="IG2" data-search="ctl-rs-02 annual incident response tabletop exercises rs.ma-04 cis 17.7 ir-3 a.5.24 incident response not implemented ">
+              <td><code>CTL-RS-02</code></td>
+              <td><strong>Annual Incident Response Tabletop Exercises</strong><div class="subtext">Last tabletop exercise was over 18 months ago; none run in 2026</div></td>
+              <td><code>RS.MA-04</code><div class="subtext">CIS 17.7 (IG2)</div></td>
+              <td><div class="subtext">800-53: IR-3</div><div class="subtext">ISO: A.5.24</div></td>
+              <td>Not Implemented<div class="subtext">Maturity 0/4</div></td>
+              <td><span class="muted">None</span><div class="subtext">Owner: Incident Response</div></td>
+              <td class="num">48.0 &rarr; <strong>48.0</strong></td>
+              <td><span class="badge badge-high">High</span></td>
+              <td><span class="muted">—</span></td>
+            </tr>
+            
+            <tr data-fn="RS" data-tier="Medium" data-ig="IG3" data-search="ctl-rs-03 automated containment &amp; account isolation rs.mi-01 cis 17.6 ir-4 a.5.26 secops partial ">
+              <td><code>CTL-RS-03</code></td>
+              <td><strong>Automated Containment &amp; Account Isolation</strong><div class="subtext">Manual host isolation works; automated IdP session revocation pending</div></td>
+              <td><code>RS.MI-01</code><div class="subtext">CIS 17.6 (IG3)</div></td>
+              <td><div class="subtext">800-53: IR-4</div><div class="subtext">ISO: A.5.26</div></td>
+              <td>Partial<div class="subtext">Maturity 2/4</div></td>
+              <td>EVD-2026-019_EDR_Isolation_SOP.md<div class="subtext">Owner: SecOps</div></td>
+              <td class="num">48.0 &rarr; <strong>24.0</strong></td>
+              <td><span class="badge badge-medium">Medium</span></td>
+              <td><span class="muted">—</span></td>
+            </tr>
+            
+            <tr data-fn="RS" data-tier="Low" data-ig="IG2" data-search="ctl-rs-04 post-incident lessons learned &amp; regulatory reporting rs.co-02 cis 17.8 ir-4 ir-6 a.5.27 legal &amp; grc implemented ">
+              <td><code>CTL-RS-04</code></td>
+              <td><strong>Post-Incident Lessons Learned &amp; Regulatory Reporting</strong><div class="subtext">RCA template and 72-hour notification workflow documented</div></td>
+              <td><code>RS.CO-02</code><div class="subtext">CIS 17.8 (IG2)</div></td>
+              <td><div class="subtext">800-53: IR-4, IR-6</div><div class="subtext">ISO: A.5.27</div></td>
+              <td>Implemented<div class="subtext">Maturity 3/4</div></td>
+              <td>EVD-2026-020_RCA_And_Breach_SLA.pdf<div class="subtext">Owner: Legal &amp; GRC</div></td>
+              <td class="num">32.0 &rarr; <strong>4.8</strong></td>
+              <td><span class="badge badge-low">Low</span></td>
+              <td><span class="muted">—</span></td>
+            </tr>
+            
+            <tr data-fn="RC" data-tier="Compliant" data-ig="IG1" data-search="ctl-rc-01 immutable &amp; offline backup architecture rc.rp-03 cis 11.4 cp-9 a.8.13 infrastructure verified ">
+              <td><code>CTL-RC-01</code></td>
+              <td><strong>Immutable &amp; Offline Backup Architecture</strong><div class="subtext">3-2-1 backups with S3 Object Lock and separate admin IdP</div></td>
+              <td><code>RC.RP-03</code><div class="subtext">CIS 11.4 (IG1)</div></td>
+              <td><div class="subtext">800-53: CP-9</div><div class="subtext">ISO: A.8.13</div></td>
+              <td>Verified<div class="subtext">Maturity 4/4</div></td>
+              <td>EVD-2026-021_Backup_Immutability.json<div class="subtext">Owner: Infrastructure</div></td>
+              <td class="num">80.0 &rarr; <strong>0.0</strong></td>
+              <td><span class="badge badge-compliant">Compliant</span></td>
+              <td><span class="muted">—</span></td>
+            </tr>
+            
+            <tr data-fn="RC" data-tier="High" data-ig="IG1" data-search="ctl-rc-02 periodic backup restoration testing rc.rp-04 cis 11.5 cp-9(1) cp-4 a.8.13 infrastructure not implemented compensating control applied">
+              <td><code>CTL-RC-02</code></td>
+              <td><strong>Periodic Backup Restoration Testing</strong><div class="subtext">Backups run daily but no documented restore drill performed in 2026</div></td>
+              <td><code>RC.RP-04</code><div class="subtext">CIS 11.5 (IG1)</div></td>
+              <td><div class="subtext">800-53: CP-9(1), CP-4</div><div class="subtext">ISO: A.8.13</div></td>
+              <td>Not Implemented<div class="subtext">Maturity 0/4</div></td>
+              <td><span class="muted">None</span><div class="subtext">Owner: Infrastructure</div></td>
+              <td class="num">80.0 &rarr; <strong>64.0</strong></td>
+              <td><span class="badge badge-high">High</span></td>
+              <td><span class="flag-chip">Compensating Control Applied</span></td>
+            </tr>
+            
+            <tr data-fn="RC" data-tier="Medium" data-ig="IG2" data-search="ctl-rc-03 disaster recovery plan (drp) &amp; failover validation rc.rp-01 cis 11.1 cp-2 cp-10 a.5.29 a.5.30 infrastructure partial ">
+              <td><code>CTL-RC-03</code></td>
+              <td><strong>Disaster Recovery Plan (DRP) &amp; Failover Validation</strong><div class="subtext">DRP documented for Tier-1 ERP; failover test not yet executed</div></td>
+              <td><code>RC.RP-01</code><div class="subtext">CIS 11.1 (IG2)</div></td>
+              <td><div class="subtext">800-53: CP-2, CP-10</div><div class="subtext">ISO: A.5.29, A.5.30</div></td>
+              <td>Partial<div class="subtext">Maturity 2/4</div></td>
+              <td>EVD-2026-023_DRP_Draft_2026.pdf<div class="subtext">Owner: Infrastructure</div></td>
+              <td class="num">60.0 &rarr; <strong>30.0</strong></td>
+              <td><span class="badge badge-medium">Medium</span></td>
+              <td><span class="muted">—</span></td>
+            </tr>
+            
+            <tr data-fn="RC" data-tier="Low" data-ig="IG3" data-search="ctl-rc-04 recovery communication &amp; crisis continuity rc.co-03 cis 17.5 cp-2 ir-6 a.5.29 corporate comms implemented ">
+              <td><code>CTL-RC-04</code></td>
+              <td><strong>Recovery Communication &amp; Crisis Continuity</strong><div class="subtext">Out-of-band SMS/status templates verified</div></td>
+              <td><code>RC.CO-03</code><div class="subtext">CIS 17.5 (IG3)</div></td>
+              <td><div class="subtext">800-53: CP-2, IR-6</div><div class="subtext">ISO: A.5.29</div></td>
+              <td>Implemented<div class="subtext">Maturity 3/4</div></td>
+              <td>EVD-2026-024_Crisis_Comms_Kit.pdf<div class="subtext">Owner: Corporate Comms</div></td>
+              <td class="num">24.0 &rarr; <strong>3.6</strong></td>
+              <td><span class="badge badge-low">Low</span></td>
+              <td><span class="muted">—</span></td>
+            </tr>
+            
+      </tbody>
+    </table>
+  </div>
+
+  <div id="tab-poam" class="table-wrap hidden">
+    <table>
+      <thead>
+        <tr>
+          <th>POA&amp;M ID</th>
+          <th>Control</th>
+          <th>Framework Ref</th>
+          <th>Risk Tier</th>
+          <th>Owner</th>
+          <th>Due Date</th>
+          <th>Gap Summary</th>
+          <th>Recommended Action</th>
+        </tr>
+      </thead>
+      <tbody id="poamBody">
+        
+            <tr data-tier="Critical" data-ig="IG2" data-search="poam-001 ctl-gv-04 third-party &amp; supply chain risk management gv.sc-06 cis 15.2 procurement &amp; grc critical status: not implemented (maturity 0/4)">
+              <td><code>POAM-001</code></td>
+              <td><code>CTL-GV-04</code><div class="subtext">Third-Party &amp; Supply Chain Risk Management</div></td>
+              <td><code>GV.SC-06</code><div class="subtext">CIS 15.2 (IG2)</div></td>
+              <td><span class="badge badge-critical">Critical</span><div class="subtext">Score: 80.0</div></td>
+              <td>Procurement &amp; GRC</td>
+              <td><code>2027-01-07</code><div class="subtext">30-day SLA</div></td>
+              <td>Status: Not Implemented (Maturity 0/4)</td>
+              <td>Implement a formal TPRM workflow requiring annual security questionnaires, SOC 2 reviews, and breach notification SLAs for Tier-1 vendors.</td>
+            </tr>
+            
+            <tr data-tier="High" data-ig="IG1" data-search="poam-002 ctl-rc-02 periodic backup restoration testing rc.rp-04 cis 11.5 infrastructure high status: not implemented (maturity 0/4)">
+              <td><code>POAM-002</code></td>
+              <td><code>CTL-RC-02</code><div class="subtext">Periodic Backup Restoration Testing</div></td>
+              <td><code>RC.RP-04</code><div class="subtext">CIS 11.5 (IG1)</div></td>
+              <td><span class="badge badge-high">High</span><div class="subtext">Score: 64.0</div></td>
+              <td>Infrastructure</td>
+              <td><code>2027-02-06</code><div class="subtext">60-day SLA</div></td>
+              <td>Status: Not Implemented (Maturity 0/4)</td>
+              <td>Schedule and document quarterly bare-metal/VM and database restore tests verifying RTO and RPO compliance.</td>
+            </tr>
+            
+            <tr data-tier="High" data-ig="IG1" data-search="poam-003 ctl-id-03 data classification &amp; sensitive data mapping id.am-07 cis 3.1 data governance high status: ad hoc (maturity 1/4)">
+              <td><code>POAM-003</code></td>
+              <td><code>CTL-ID-03</code><div class="subtext">Data Classification &amp; Sensitive Data Mapping</div></td>
+              <td><code>ID.AM-07</code><div class="subtext">CIS 3.1 (IG1)</div></td>
+              <td><span class="badge badge-high">High</span><div class="subtext">Score: 48.0</div></td>
+              <td>Data Governance</td>
+              <td><code>2027-02-06</code><div class="subtext">60-day SLA</div></td>
+              <td>Status: Ad Hoc (Maturity 1/4)</td>
+              <td>Publish a 4-tier data classification standard and inventory all repositories storing Restricted or Confidential data.</td>
+            </tr>
+            
+            <tr data-tier="High" data-ig="IG2" data-search="poam-004 ctl-rs-02 annual incident response tabletop exercises rs.ma-04 cis 17.7 incident response high status: not implemented (maturity 0/4)">
+              <td><code>POAM-004</code></td>
+              <td><code>CTL-RS-02</code><div class="subtext">Annual Incident Response Tabletop Exercises</div></td>
+              <td><code>RS.MA-04</code><div class="subtext">CIS 17.7 (IG2)</div></td>
+              <td><span class="badge badge-high">High</span><div class="subtext">Score: 48.0</div></td>
+              <td>Incident Response</td>
+              <td><code>2027-02-06</code><div class="subtext">60-day SLA</div></td>
+              <td>Status: Not Implemented (Maturity 0/4)</td>
+              <td>Conduct an annual cross-functional IR tabletop exercise and track resulting improvement actions to closure.</td>
+            </tr>
+            
+            <tr data-tier="Medium" data-ig="IG2" data-search="poam-005 ctl-de-03 siem correlation rules &amp; anomaly alerting de.ae-02 cis 8.11 secops medium status: partial (maturity 2/4)">
+              <td><code>POAM-005</code></td>
+              <td><code>CTL-DE-03</code><div class="subtext">SIEM Correlation Rules &amp; Anomaly Alerting</div></td>
+              <td><code>DE.AE-02</code><div class="subtext">CIS 8.11 (IG2)</div></td>
+              <td><span class="badge badge-medium">Medium</span><div class="subtext">Score: 32.0</div></td>
+              <td>SecOps</td>
+              <td><code>2027-03-08</code><div class="subtext">90-day SLA</div></td>
+              <td>Status: Partial (Maturity 2/4)</td>
+              <td>Deploy version-controlled SIEM detection rules mapped to MITRE ATT&amp;CK and establish daily alert triage SLAs.</td>
+            </tr>
+            
+            <tr data-tier="Medium" data-ig="IG2" data-search="poam-006 ctl-gv-02 enterprise risk management &amp; risk register gv.rm-01 cis 17.1 grc team medium status: partial (maturity 2/4)">
+              <td><code>POAM-006</code></td>
+              <td><code>CTL-GV-02</code><div class="subtext">Enterprise Risk Management &amp; Risk Register</div></td>
+              <td><code>GV.RM-01</code><div class="subtext">CIS 17.1 (IG2)</div></td>
+              <td><span class="badge badge-medium">Medium</span><div class="subtext">Score: 32.0</div></td>
+              <td>GRC Team</td>
+              <td><code>2027-03-08</code><div class="subtext">90-day SLA</div></td>
+              <td>Status: Partial (Maturity 2/4)</td>
+              <td>Establish a centralized risk register with standardized impact/likelihood scoring and quarterly risk committee reviews.</td>
+            </tr>
+            
+            <tr data-tier="Medium" data-ig="IG2" data-search="poam-007 ctl-pr-02 least privilege &amp; periodic user access reviews pr.aa-05 cis 6.8 iam &amp; grc medium status: partial (maturity 2/4)">
+              <td><code>POAM-007</code></td>
+              <td><code>CTL-PR-02</code><div class="subtext">Least Privilege &amp; Periodic User Access Reviews</div></td>
+              <td><code>PR.AA-05</code><div class="subtext">CIS 6.8 (IG2)</div></td>
+              <td><span class="badge badge-medium">Medium</span><div class="subtext">Score: 32.0</div></td>
+              <td>IAM &amp; GRC</td>
+              <td><code>2027-03-08</code><div class="subtext">90-day SLA</div></td>
+              <td>Status: Partial (Maturity 2/4)</td>
+              <td>Automate quarterly HR-to-IAM access reconciliation and enforce 24-hour termination revocation SLAs.</td>
+            </tr>
+            
+            <tr data-tier="Medium" data-ig="IG2" data-search="poam-008 ctl-pr-03 encryption at rest &amp; in transit pr.ds-01 cis 3.10 cloud engineering medium status: implemented (maturity 3/4); evidence missing for claimed implementation">
+              <td><code>POAM-008</code></td>
+              <td><code>CTL-PR-03</code><div class="subtext">Encryption at Rest &amp; in Transit</div></td>
+              <td><code>PR.DS-01</code><div class="subtext">CIS 3.10 (IG2)</div></td>
+              <td><span class="badge badge-medium">Medium</span><div class="subtext">Score: 30.0</div></td>
+              <td>Cloud Engineering</td>
+              <td><code>2027-03-08</code><div class="subtext">90-day SLA</div></td>
+              <td>Status: Implemented (Maturity 3/4); Evidence missing for claimed implementation</td>
+              <td>Upload verifiable audit evidence (Verify TLS 1.2+ for all external/internal sensitive traffic and AES-256 disk/database encryption with managed KMS keys.) and confirm control effectiveness.</td>
+            </tr>
+            
+            <tr data-tier="Medium" data-ig="IG2" data-search="poam-009 ctl-rc-03 disaster recovery plan (drp) &amp; failover validation rc.rp-01 cis 11.1 infrastructure medium status: partial (maturity 2/4)">
+              <td><code>POAM-009</code></td>
+              <td><code>CTL-RC-03</code><div class="subtext">Disaster Recovery Plan (DRP) &amp; Failover Validation</div></td>
+              <td><code>RC.RP-01</code><div class="subtext">CIS 11.1 (IG2)</div></td>
+              <td><span class="badge badge-medium">Medium</span><div class="subtext">Score: 30.0</div></td>
+              <td>Infrastructure</td>
+              <td><code>2027-03-08</code><div class="subtext">90-day SLA</div></td>
+              <td>Status: Partial (Maturity 2/4)</td>
+              <td>Update the enterprise DRP with current dependencies and conduct an annual Tier-1 failover exercise.</td>
+            </tr>
+            
+            <tr data-tier="Medium" data-ig="IG3" data-search="poam-010 ctl-de-04 continuous threat intelligence &amp; detection tuning de.ae-06 cis 13.7 threat intel / secops medium status: ad hoc (maturity 1/4)">
+              <td><code>POAM-010</code></td>
+              <td><code>CTL-DE-04</code><div class="subtext">Continuous Threat Intelligence &amp; Detection Tuning</div></td>
+              <td><code>DE.AE-06</code><div class="subtext">CIS 13.7 (IG3)</div></td>
+              <td><span class="badge badge-medium">Medium</span><div class="subtext">Score: 27.0</div></td>
+              <td>Threat Intel / SecOps</td>
+              <td><code>2027-03-08</code><div class="subtext">90-day SLA</div></td>
+              <td>Status: Ad Hoc (Maturity 1/4)</td>
+              <td>Integrate curated IOC feeds into SIEM/EDR and run quarterly detection validation tests against high-priority ATT&amp;CK techniques.</td>
+            </tr>
+            
+            <tr data-tier="Medium" data-ig="IG2" data-search="poam-011 ctl-pr-04 network segmentation &amp; baseline hardening pr.ir-01 cis 12.2 network engineering medium status: partial (maturity 2/4)">
+              <td><code>POAM-011</code></td>
+              <td><code>CTL-PR-04</code><div class="subtext">Network Segmentation &amp; Baseline Hardening</div></td>
+              <td><code>PR.IR-01</code><div class="subtext">CIS 12.2 (IG2)</div></td>
+              <td><span class="badge badge-medium">Medium</span><div class="subtext">Score: 25.6</div></td>
+              <td>Network Engineering</td>
+              <td><code>2027-03-08</code><div class="subtext">90-day SLA</div></td>
+              <td>Status: Partial (Maturity 2/4)</td>
+              <td>Enforce default-deny inter-VLAN ACLs, isolate management interfaces, and apply CIS configuration baselines via GPO/Ansible.</td>
+            </tr>
+            
+            <tr data-tier="Medium" data-ig="IG1" data-search="poam-012 ctl-id-02 authorized software &amp; saas inventory id.am-02 cis 2.1 it operations medium status: partial (maturity 2/4)">
+              <td><code>POAM-012</code></td>
+              <td><code>CTL-ID-02</code><div class="subtext">Authorized Software &amp; SaaS Inventory</div></td>
+              <td><code>ID.AM-02</code><div class="subtext">CIS 2.1 (IG1)</div></td>
+              <td><span class="badge badge-medium">Medium</span><div class="subtext">Score: 24.0</div></td>
+              <td>IT Operations</td>
+              <td><code>2027-03-08</code><div class="subtext">90-day SLA</div></td>
+              <td>Status: Partial (Maturity 2/4)</td>
+              <td>Maintain an approved software catalog and schedule monthly EDR/MDM audits to flag unauthorized or EOL software.</td>
+            </tr>
+            
+            <tr data-tier="Medium" data-ig="IG3" data-search="poam-013 ctl-rs-03 automated containment &amp; account isolation rs.mi-01 cis 17.6 secops medium status: partial (maturity 2/4)">
+              <td><code>POAM-013</code></td>
+              <td><code>CTL-RS-03</code><div class="subtext">Automated Containment &amp; Account Isolation</div></td>
+              <td><code>RS.MI-01</code><div class="subtext">CIS 17.6 (IG3)</div></td>
+              <td><span class="badge badge-medium">Medium</span><div class="subtext">Score: 24.0</div></td>
+              <td>SecOps</td>
+              <td><code>2027-03-08</code><div class="subtext">90-day SLA</div></td>
+              <td>Status: Partial (Maturity 2/4)</td>
+              <td>Implement and test rapid host-isolation and identity session-revocation playbooks across EDR and IdP platforms.</td>
+            </tr>
+            
+            <tr data-tier="Low" data-ig="IG1" data-search="poam-014 ctl-de-01 centralized audit log collection &amp; retention de.cm-01 cis 8.2 secops low status: implemented (maturity 3/4); last reviewed 251 days ago">
+              <td><code>POAM-014</code></td>
+              <td><code>CTL-DE-01</code><div class="subtext">Centralized Audit Log Collection &amp; Retention</div></td>
+              <td><code>DE.CM-01</code><div class="subtext">CIS 8.2 (IG1)</div></td>
+              <td><span class="badge badge-low">Low</span><div class="subtext">Score: 16.0</div></td>
+              <td>SecOps</td>
+              <td><code>2027-06-06</code><div class="subtext">180-day SLA</div></td>
+              <td>Status: Implemented (Maturity 3/4); Last reviewed 251 days ago</td>
+              <td>Re-validate control and refresh audit evidence (Verify Syslog, Windows Security, firewall, and cloud audit logs forward to a central SIEM with &gt;= 90 days hot / 1 year cold retention.).</td>
+            </tr>
+            
+            <tr data-tier="Low" data-ig="IG2" data-search="poam-015 ctl-id-04 continuous vulnerability scanning &amp; prioritization id.ra-01 cis 7.5 secops low status: implemented (maturity 3/4)">
+              <td><code>POAM-015</code></td>
+              <td><code>CTL-ID-04</code><div class="subtext">Continuous Vulnerability Scanning &amp; Prioritization</div></td>
+              <td><code>ID.RA-01</code><div class="subtext">CIS 7.5 (IG2)</div></td>
+              <td><span class="badge badge-low">Low</span><div class="subtext">Score: 12.0</div></td>
+              <td>SecOps</td>
+              <td><code>2027-06-06</code><div class="subtext">180-day SLA</div></td>
+              <td>Status: Implemented (Maturity 3/4)</td>
+              <td>Enable authenticated weekly vulnerability scans across all subnets and enforce 14-day Critical / 30-day High remediation SLAs.</td>
+            </tr>
+            
+            <tr data-tier="Low" data-ig="IG1" data-search="poam-016 ctl-id-01 enterprise hardware asset inventory id.am-01 cis 1.1 it infrastructure low status: implemented (maturity 3/4)">
+              <td><code>POAM-016</code></td>
+              <td><code>CTL-ID-01</code><div class="subtext">Enterprise Hardware Asset Inventory</div></td>
+              <td><code>ID.AM-01</code><div class="subtext">CIS 1.1 (IG1)</div></td>
+              <td><span class="badge badge-low">Low</span><div class="subtext">Score: 9.6</div></td>
+              <td>IT Infrastructure</td>
+              <td><code>2027-06-06</code><div class="subtext">180-day SLA</div></td>
+              <td>Status: Implemented (Maturity 3/4)</td>
+              <td>Deploy automated asset discovery integrated with MDM/DHCP/cloud APIs and reconcile unmanaged devices weekly.</td>
+            </tr>
+            
+            <tr data-tier="Low" data-ig="IG2" data-search="poam-017 ctl-rs-01 incident response plan &amp; runbooks rs.ma-01 cis 17.4 incident response low status: implemented (maturity 3/4)">
+              <td><code>POAM-017</code></td>
+              <td><code>CTL-RS-01</code><div class="subtext">Incident Response Plan &amp; Runbooks</div></td>
+              <td><code>RS.MA-01</code><div class="subtext">CIS 17.4 (IG2)</div></td>
+              <td><span class="badge badge-low">Low</span><div class="subtext">Score: 9.0</div></td>
+              <td>Incident Response</td>
+              <td><code>2027-06-06</code><div class="subtext">180-day SLA</div></td>
+              <td>Status: Implemented (Maturity 3/4)</td>
+              <td>Maintain an executive-approved IRP with step-by-step containment playbooks and out-of-band communication contacts.</td>
+            </tr>
+            
+            <tr data-tier="Low" data-ig="IG1" data-search="poam-018 ctl-gv-03 cybersecurity roles, responsibilities &amp; authorities gv.rr-02 cis 17.2 it governance low status: implemented (maturity 3/4)">
+              <td><code>POAM-018</code></td>
+              <td><code>CTL-GV-03</code><div class="subtext">Cybersecurity Roles, Responsibilities &amp; Authorities</div></td>
+              <td><code>GV.RR-02</code><div class="subtext">CIS 17.2 (IG1)</div></td>
+              <td><span class="badge badge-low">Low</span><div class="subtext">Score: 5.4</div></td>
+              <td>IT Governance</td>
+              <td><code>2027-06-06</code><div class="subtext">180-day SLA</div></td>
+              <td>Status: Implemented (Maturity 3/4)</td>
+              <td>Document and communicate a formal RACI matrix assigning control ownership and incident escalation authority.</td>
+            </tr>
+            
+            <tr data-tier="Low" data-ig="IG2" data-search="poam-019 ctl-rs-04 post-incident lessons learned &amp; regulatory reporting rs.co-02 cis 17.8 legal &amp; grc low status: implemented (maturity 3/4)">
+              <td><code>POAM-019</code></td>
+              <td><code>CTL-RS-04</code><div class="subtext">Post-Incident Lessons Learned &amp; Regulatory Reporting</div></td>
+              <td><code>RS.CO-02</code><div class="subtext">CIS 17.8 (IG2)</div></td>
+              <td><span class="badge badge-low">Low</span><div class="subtext">Score: 4.8</div></td>
+              <td>Legal &amp; GRC</td>
+              <td><code>2027-06-06</code><div class="subtext">180-day SLA</div></td>
+              <td>Status: Implemented (Maturity 3/4)</td>
+              <td>Formalize mandatory post-incident review templates and legal notification decision trees for all Sev-1/Sev-2 incidents.</td>
+            </tr>
+            
+            <tr data-tier="Low" data-ig="IG3" data-search="poam-020 ctl-rc-04 recovery communication &amp; crisis continuity rc.co-03 cis 17.5 corporate comms low status: implemented (maturity 3/4)">
+              <td><code>POAM-020</code></td>
+              <td><code>CTL-RC-04</code><div class="subtext">Recovery Communication &amp; Crisis Continuity</div></td>
+              <td><code>RC.CO-03</code><div class="subtext">CIS 17.5 (IG3)</div></td>
+              <td><span class="badge badge-low">Low</span><div class="subtext">Score: 3.6</div></td>
+              <td>Corporate Comms</td>
+              <td><code>2027-06-06</code><div class="subtext">180-day SLA</div></td>
+              <td>Status: Implemented (Maturity 3/4)</td>
+              <td>Create pre-approved crisis communication templates and an out-of-band status notification channel.</td>
+            </tr>
+            
+      </tbody>
+    </table>
+  </div>
+
+  <footer>Generated by GRC-NIST-Control-Audit-Framework &middot; 100% synthetic sample dataset</footer>
+</div>
+
+<script>
+  function switchTab(tabName, btn) {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('tab-controls').classList.toggle('hidden', tabName !== 'controls');
+    document.getElementById('tab-poam').classList.toggle('hidden', tabName !== 'poam');
+    document.getElementById('fnFilter').style.display = tabName === 'controls' ? '' : 'none';
+    applyFilters();
+  }
+
+  function applyFilters() {
+    const q = document.getElementById('searchInput').value.trim().toLowerCase();
+    const fn = document.getElementById('fnFilter').value;
+    const tier = document.getElementById('tierFilter').value;
+    const ig = document.getElementById('igFilter').value;
+
+    document.querySelectorAll('#controlsBody tr').forEach(row => {
+      const ok = (!q || row.dataset.search.includes(q))
+        && (!fn || row.dataset.fn === fn)
+        && (!tier || row.dataset.tier === tier)
+        && (!ig || row.dataset.ig === ig);
+      row.style.display = ok ? '' : 'none';
+    });
+
+    document.querySelectorAll('#poamBody tr').forEach(row => {
+      const ok = (!q || row.dataset.search.includes(q))
+        && (!tier || row.dataset.tier === tier)
+        && (!ig || row.dataset.ig === ig);
+      row.style.display = ok ? '' : 'none';
+    });
+  }
+</script>
+</body>
+</html>

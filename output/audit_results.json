@@ -1,0 +1,1189 @@
+{
+  "summary": {
+    "as_of_date": "2026-12-08",
+    "ig_scope": "ALL",
+    "evidence_max_age_days": 180,
+    "total_controls": 24,
+    "overall_compliance_pct": 60.2,
+    "avg_maturity": 2.33,
+    "avg_inherent_risk": 61.0,
+    "avg_residual_risk": 23.2,
+    "risk_reduction_pct": 62.0,
+    "open_poam_count": 20,
+    "by_risk_tier": {
+      "Critical": 1,
+      "High": 3,
+      "Medium": 9,
+      "Low": 7,
+      "Compliant": 4
+    },
+    "by_status": {
+      "Not Implemented": 3,
+      "Ad Hoc": 2,
+      "Partial": 7,
+      "Implemented": 8,
+      "Verified": 4
+    },
+    "by_function": [
+      {
+        "function_code": "GV",
+        "function_name": "Govern",
+        "control_count": 4,
+        "compliant_count": 1,
+        "compliance_pct": 58.8,
+        "avg_maturity": 2.25,
+        "avg_residual_risk": 29.4
+      },
+      {
+        "function_code": "ID",
+        "function_name": "Identify",
+        "control_count": 4,
+        "compliant_count": 0,
+        "compliance_pct": 61.3,
+        "avg_maturity": 2.25,
+        "avg_residual_risk": 23.4
+      },
+      {
+        "function_code": "PR",
+        "function_name": "Protect",
+        "control_count": 4,
+        "compliant_count": 1,
+        "compliance_pct": 62.5,
+        "avg_maturity": 2.75,
+        "avg_residual_risk": 21.9
+      },
+      {
+        "function_code": "DE",
+        "function_name": "Detect",
+        "control_count": 4,
+        "compliant_count": 1,
+        "compliance_pct": 65.0,
+        "avg_maturity": 2.5,
+        "avg_residual_risk": 18.8
+      },
+      {
+        "function_code": "RS",
+        "function_name": "Respond",
+        "control_count": 4,
+        "compliant_count": 0,
+        "compliance_pct": 55.0,
+        "avg_maturity": 2.0,
+        "avg_residual_risk": 21.4
+      },
+      {
+        "function_code": "RC",
+        "function_name": "Recover",
+        "control_count": 4,
+        "compliant_count": 1,
+        "compliance_pct": 58.8,
+        "avg_maturity": 2.25,
+        "avg_residual_risk": 24.4
+      }
+    ],
+    "by_cis_ig": {
+      "IG1": {
+        "control_count": 10,
+        "compliance_pct": 73.0,
+        "avg_residual_risk": 16.7
+      },
+      "IG2": {
+        "control_count": 11,
+        "compliance_pct": 50.5,
+        "avg_residual_risk": 30.5
+      },
+      "IG3": {
+        "control_count": 3,
+        "compliance_pct": 53.3,
+        "avg_residual_risk": 18.2
+      }
+    }
+  },
+  "controls": [
+    {
+      "control_id": "CTL-GV-01",
+      "title": "Cybersecurity Governance Policy & Charter",
+      "nist_csf_function": "GV",
+      "nist_csf_function_name": "Govern",
+      "nist_csf_subcategory": "GV.OC-01",
+      "cis_control": "CIS 14.1",
+      "cis_ig": "IG1",
+      "nist_800_53": [
+        "PM-1",
+        "PL-1"
+      ],
+      "iso_27001": [
+        "A.5.1"
+      ],
+      "status": "Verified",
+      "maturity_level": 4,
+      "evidence_provided": true,
+      "evidence_ref": "EVD-2026-001_InfoSec_Policy_v4.pdf",
+      "last_reviewed": "2026-10-15",
+      "days_since_review": 54,
+      "owner": "CISO Office",
+      "compensating_control": "",
+      "notes": "Board-ratified policy signed Oct 2026",
+      "effective_credit": 1.0,
+      "inherent_risk": 48.0,
+      "residual_risk": 0.0,
+      "risk_tier": "Compliant",
+      "flags": []
+    },
+    {
+      "control_id": "CTL-GV-02",
+      "title": "Enterprise Risk Management & Risk Register",
+      "nist_csf_function": "GV",
+      "nist_csf_function_name": "Govern",
+      "nist_csf_subcategory": "GV.RM-01",
+      "cis_control": "CIS 17.1",
+      "cis_ig": "IG2",
+      "nist_800_53": [
+        "RA-1",
+        "PM-9"
+      ],
+      "iso_27001": [
+        "A.5.2"
+      ],
+      "status": "Partial",
+      "maturity_level": 2,
+      "evidence_provided": true,
+      "evidence_ref": "EVD-2026-002_Risk_Register_Draft.xlsx",
+      "last_reviewed": "2026-09-20",
+      "days_since_review": 79,
+      "owner": "GRC Team",
+      "compensating_control": "",
+      "notes": "Spreadsheet register exists; lacks quarterly exec sign-off",
+      "effective_credit": 0.5,
+      "inherent_risk": 64.0,
+      "residual_risk": 32.0,
+      "risk_tier": "Medium",
+      "flags": []
+    },
+    {
+      "control_id": "CTL-GV-03",
+      "title": "Cybersecurity Roles, Responsibilities & Authorities",
+      "nist_csf_function": "GV",
+      "nist_csf_function_name": "Govern",
+      "nist_csf_subcategory": "GV.RR-02",
+      "cis_control": "CIS 17.2",
+      "cis_ig": "IG1",
+      "nist_800_53": [
+        "PM-2",
+        "PS-2"
+      ],
+      "iso_27001": [
+        "A.5.2",
+        "A.5.3"
+      ],
+      "status": "Implemented",
+      "maturity_level": 3,
+      "evidence_provided": true,
+      "evidence_ref": "EVD-2026-003_Security_RACI_2026.pdf",
+      "last_reviewed": "2026-08-12",
+      "days_since_review": 118,
+      "owner": "IT Governance",
+      "compensating_control": "",
+      "notes": "RACI published on intranet; annual refresh scheduled",
+      "effective_credit": 0.85,
+      "inherent_risk": 36.0,
+      "residual_risk": 5.4,
+      "risk_tier": "Low",
+      "flags": []
+    },
+    {
+      "control_id": "CTL-GV-04",
+      "title": "Third-Party & Supply Chain Risk Management",
+      "nist_csf_function": "GV",
+      "nist_csf_function_name": "Govern",
+      "nist_csf_subcategory": "GV.SC-06",
+      "cis_control": "CIS 15.2",
+      "cis_ig": "IG2",
+      "nist_800_53": [
+        "SR-2",
+        "SA-9"
+      ],
+      "iso_27001": [
+        "A.5.19",
+        "A.5.20"
+      ],
+      "status": "Not Implemented",
+      "maturity_level": 0,
+      "evidence_provided": false,
+      "evidence_ref": "",
+      "last_reviewed": "2026-01-10",
+      "days_since_review": 332,
+      "owner": "Procurement & GRC",
+      "compensating_control": "",
+      "notes": "No formal Tier-1 vendor security review or SOC 2 tracking",
+      "effective_credit": 0.0,
+      "inherent_risk": 80.0,
+      "residual_risk": 80.0,
+      "risk_tier": "Critical",
+      "flags": []
+    },
+    {
+      "control_id": "CTL-ID-01",
+      "title": "Enterprise Hardware Asset Inventory",
+      "nist_csf_function": "ID",
+      "nist_csf_function_name": "Identify",
+      "nist_csf_subcategory": "ID.AM-01",
+      "cis_control": "CIS 1.1",
+      "cis_ig": "IG1",
+      "nist_800_53": [
+        "CM-8"
+      ],
+      "iso_27001": [
+        "A.5.9"
+      ],
+      "status": "Implemented",
+      "maturity_level": 3,
+      "evidence_provided": true,
+      "evidence_ref": "EVD-2026-005_CMDB_Reconciliation.csv",
+      "last_reviewed": "2026-11-01",
+      "days_since_review": 37,
+      "owner": "IT Infrastructure",
+      "compensating_control": "",
+      "notes": "96% workstation/server coverage via automated MDM+cloud sync",
+      "effective_credit": 0.85,
+      "inherent_risk": 64.0,
+      "residual_risk": 9.6,
+      "risk_tier": "Low",
+      "flags": []
+    },
+    {
+      "control_id": "CTL-ID-02",
+      "title": "Authorized Software & SaaS Inventory",
+      "nist_csf_function": "ID",
+      "nist_csf_function_name": "Identify",
+      "nist_csf_subcategory": "ID.AM-02",
+      "cis_control": "CIS 2.1",
+      "cis_ig": "IG1",
+      "nist_800_53": [
+        "CM-8",
+        "CM-7"
+      ],
+      "iso_27001": [
+        "A.5.9",
+        "A.8.19"
+      ],
+      "status": "Partial",
+      "maturity_level": 2,
+      "evidence_provided": true,
+      "evidence_ref": "EVD-2026-006_Software_Inventory_Q3.csv",
+      "last_reviewed": "2026-09-05",
+      "days_since_review": 94,
+      "owner": "IT Operations",
+      "compensating_control": "",
+      "notes": "Workstations inventoried; Linux server packages partially tracked",
+      "effective_credit": 0.5,
+      "inherent_risk": 48.0,
+      "residual_risk": 24.0,
+      "risk_tier": "Medium",
+      "flags": []
+    },
+    {
+      "control_id": "CTL-ID-03",
+      "title": "Data Classification & Sensitive Data Mapping",
+      "nist_csf_function": "ID",
+      "nist_csf_function_name": "Identify",
+      "nist_csf_subcategory": "ID.AM-07",
+      "cis_control": "CIS 3.1",
+      "cis_ig": "IG1",
+      "nist_800_53": [
+        "RA-2",
+        "MP-3"
+      ],
+      "iso_27001": [
+        "A.5.12",
+        "A.5.13"
+      ],
+      "status": "Ad Hoc",
+      "maturity_level": 1,
+      "evidence_provided": false,
+      "evidence_ref": "",
+      "last_reviewed": "2026-06-15",
+      "days_since_review": 176,
+      "owner": "Data Governance",
+      "compensating_control": "",
+      "notes": "Draft classification tiers exist but repositories are untagged",
+      "effective_credit": 0.25,
+      "inherent_risk": 64.0,
+      "residual_risk": 48.0,
+      "risk_tier": "High",
+      "flags": []
+    },
+    {
+      "control_id": "CTL-ID-04",
+      "title": "Continuous Vulnerability Scanning & Prioritization",
+      "nist_csf_function": "ID",
+      "nist_csf_function_name": "Identify",
+      "nist_csf_subcategory": "ID.RA-01",
+      "cis_control": "CIS 7.5",
+      "cis_ig": "IG2",
+      "nist_800_53": [
+        "RA-5"
+      ],
+      "iso_27001": [
+        "A.8.8"
+      ],
+      "status": "Implemented",
+      "maturity_level": 3,
+      "evidence_provided": true,
+      "evidence_ref": "EVD-2026-008_Vuln_Scan_Nov2026.pdf",
+      "last_reviewed": "2026-11-28",
+      "days_since_review": 10,
+      "owner": "SecOps",
+      "compensating_control": "",
+      "notes": "Weekly authenticated scans active; 30-day SLA enforced",
+      "effective_credit": 0.85,
+      "inherent_risk": 80.0,
+      "residual_risk": 12.0,
+      "risk_tier": "Low",
+      "flags": []
+    },
+    {
+      "control_id": "CTL-PR-01",
+      "title": "Multi-Factor Authentication (MFA) Enforcement",
+      "nist_csf_function": "PR",
+      "nist_csf_function_name": "Protect",
+      "nist_csf_subcategory": "PR.AA-03",
+      "cis_control": "CIS 6.5",
+      "cis_ig": "IG1",
+      "nist_800_53": [
+        "IA-2(1)",
+        "IA-2(2)"
+      ],
+      "iso_27001": [
+        "A.8.5"
+      ],
+      "status": "Verified",
+      "maturity_level": 4,
+      "evidence_provided": true,
+      "evidence_ref": "EVD-2026-009_IdP_MFA_Policy_Export.json",
+      "last_reviewed": "2026-11-18",
+      "days_since_review": 20,
+      "owner": "IAM Team",
+      "compensating_control": "",
+      "notes": "100% FIDO2/TOTP MFA enforced across SSO and VPN",
+      "effective_credit": 1.0,
+      "inherent_risk": 100.0,
+      "residual_risk": 0.0,
+      "risk_tier": "Compliant",
+      "flags": []
+    },
+    {
+      "control_id": "CTL-PR-02",
+      "title": "Least Privilege & Periodic User Access Reviews",
+      "nist_csf_function": "PR",
+      "nist_csf_function_name": "Protect",
+      "nist_csf_subcategory": "PR.AA-05",
+      "cis_control": "CIS 6.8",
+      "cis_ig": "IG2",
+      "nist_800_53": [
+        "AC-2",
+        "AC-6"
+      ],
+      "iso_27001": [
+        "A.5.15",
+        "A.5.18"
+      ],
+      "status": "Partial",
+      "maturity_level": 2,
+      "evidence_provided": true,
+      "evidence_ref": "EVD-2026-010_Q3_UAR_Summary.pdf",
+      "last_reviewed": "2026-10-02",
+      "days_since_review": 67,
+      "owner": "IAM & GRC",
+      "compensating_control": "Monthly privileged group review by IT Ops",
+      "notes": "Automated UAR covers Finance/ERP; engineering cloud roles pending",
+      "effective_credit": 0.5,
+      "inherent_risk": 80.0,
+      "residual_risk": 32.0,
+      "risk_tier": "Medium",
+      "flags": [
+        "Compensating Control Applied"
+      ]
+    },
+    {
+      "control_id": "CTL-PR-03",
+      "title": "Encryption at Rest & in Transit",
+      "nist_csf_function": "PR",
+      "nist_csf_function_name": "Protect",
+      "nist_csf_subcategory": "PR.DS-01",
+      "cis_control": "CIS 3.10",
+      "cis_ig": "IG2",
+      "nist_800_53": [
+        "SC-8",
+        "SC-28"
+      ],
+      "iso_27001": [
+        "A.8.24"
+      ],
+      "status": "Implemented",
+      "maturity_level": 3,
+      "evidence_provided": false,
+      "evidence_ref": "",
+      "last_reviewed": "2026-10-20",
+      "days_since_review": 49,
+      "owner": "Cloud Engineering",
+      "compensating_control": "",
+      "notes": "Team asserts AES-256 and TLS 1.2+ active; audit evidence not yet uploaded",
+      "effective_credit": 0.5,
+      "inherent_risk": 60.0,
+      "residual_risk": 30.0,
+      "risk_tier": "Medium",
+      "flags": [
+        "Unverified Claim"
+      ]
+    },
+    {
+      "control_id": "CTL-PR-04",
+      "title": "Network Segmentation & Baseline Hardening",
+      "nist_csf_function": "PR",
+      "nist_csf_function_name": "Protect",
+      "nist_csf_subcategory": "PR.IR-01",
+      "cis_control": "CIS 12.2",
+      "cis_ig": "IG2",
+      "nist_800_53": [
+        "SC-7",
+        "CM-6"
+      ],
+      "iso_27001": [
+        "A.8.22",
+        "A.8.9"
+      ],
+      "status": "Partial",
+      "maturity_level": 2,
+      "evidence_provided": true,
+      "evidence_ref": "EVD-2026-012_Firewall_VLAN_Review.pdf",
+      "last_reviewed": "2026-07-14",
+      "days_since_review": 147,
+      "owner": "Network Engineering",
+      "compensating_control": "Host-based firewall policies on Tier-1 servers",
+      "notes": "DMZ segmented; legacy flat subnet remains in Branch-B",
+      "effective_credit": 0.5,
+      "inherent_risk": 64.0,
+      "residual_risk": 25.6,
+      "risk_tier": "Medium",
+      "flags": [
+        "Compensating Control Applied"
+      ]
+    },
+    {
+      "control_id": "CTL-DE-01",
+      "title": "Centralized Audit Log Collection & Retention",
+      "nist_csf_function": "DE",
+      "nist_csf_function_name": "Detect",
+      "nist_csf_subcategory": "DE.CM-01",
+      "cis_control": "CIS 8.2",
+      "cis_ig": "IG1",
+      "nist_800_53": [
+        "AU-2",
+        "AU-6",
+        "AU-11"
+      ],
+      "iso_27001": [
+        "A.8.15"
+      ],
+      "status": "Implemented",
+      "maturity_level": 3,
+      "evidence_provided": true,
+      "evidence_ref": "EVD-2026-013_SIEM_Ingest_Health.png",
+      "last_reviewed": "2026-04-01",
+      "days_since_review": 251,
+      "owner": "SecOps",
+      "compensating_control": "",
+      "notes": "Syslog and AD logs ingested; evidence older than 180 days needs refresh",
+      "effective_credit": 0.85,
+      "inherent_risk": 64.0,
+      "residual_risk": 16.0,
+      "risk_tier": "Low",
+      "flags": [
+        "Stale Evidence"
+      ]
+    },
+    {
+      "control_id": "CTL-DE-02",
+      "title": "Endpoint Detection & Response (EDR) Coverage",
+      "nist_csf_function": "DE",
+      "nist_csf_function_name": "Detect",
+      "nist_csf_subcategory": "DE.CM-09",
+      "cis_control": "CIS 10.1",
+      "cis_ig": "IG1",
+      "nist_800_53": [
+        "SI-3",
+        "SI-4"
+      ],
+      "iso_27001": [
+        "A.8.7"
+      ],
+      "status": "Verified",
+      "maturity_level": 4,
+      "evidence_provided": true,
+      "evidence_ref": "EVD-2026-014_EDR_Coverage_Report.csv",
+      "last_reviewed": "2026-11-25",
+      "days_since_review": 13,
+      "owner": "SecOps",
+      "compensating_control": "",
+      "notes": "99.2% active EDR coverage with tamper protection enabled",
+      "effective_credit": 1.0,
+      "inherent_risk": 80.0,
+      "residual_risk": 0.0,
+      "risk_tier": "Compliant",
+      "flags": []
+    },
+    {
+      "control_id": "CTL-DE-03",
+      "title": "SIEM Correlation Rules & Anomaly Alerting",
+      "nist_csf_function": "DE",
+      "nist_csf_function_name": "Detect",
+      "nist_csf_subcategory": "DE.AE-02",
+      "cis_control": "CIS 8.11",
+      "cis_ig": "IG2",
+      "nist_800_53": [
+        "SI-4",
+        "AU-6(3)"
+      ],
+      "iso_27001": [
+        "A.8.16"
+      ],
+      "status": "Partial",
+      "maturity_level": 2,
+      "evidence_provided": true,
+      "evidence_ref": "EVD-2026-015_SIEM_Rules_Catalog.json",
+      "last_reviewed": "2026-10-10",
+      "days_since_review": 59,
+      "owner": "SecOps",
+      "compensating_control": "",
+      "notes": "Core auth rules live; lateral movement detections in backlog",
+      "effective_credit": 0.5,
+      "inherent_risk": 64.0,
+      "residual_risk": 32.0,
+      "risk_tier": "Medium",
+      "flags": []
+    },
+    {
+      "control_id": "CTL-DE-04",
+      "title": "Continuous Threat Intelligence & Detection Tuning",
+      "nist_csf_function": "DE",
+      "nist_csf_function_name": "Detect",
+      "nist_csf_subcategory": "DE.AE-06",
+      "cis_control": "CIS 13.7",
+      "cis_ig": "IG3",
+      "nist_800_53": [
+        "PM-16",
+        "SI-4"
+      ],
+      "iso_27001": [
+        "A.5.7"
+      ],
+      "status": "Ad Hoc",
+      "maturity_level": 1,
+      "evidence_provided": false,
+      "evidence_ref": "",
+      "last_reviewed": "2026-08-01",
+      "days_since_review": 129,
+      "owner": "Threat Intel / SecOps",
+      "compensating_control": "",
+      "notes": "Ad-hoc IOC lookups only; no scheduled purple-team testing",
+      "effective_credit": 0.25,
+      "inherent_risk": 36.0,
+      "residual_risk": 27.0,
+      "risk_tier": "Medium",
+      "flags": []
+    },
+    {
+      "control_id": "CTL-RS-01",
+      "title": "Incident Response Plan & Runbooks",
+      "nist_csf_function": "RS",
+      "nist_csf_function_name": "Respond",
+      "nist_csf_subcategory": "RS.MA-01",
+      "cis_control": "CIS 17.4",
+      "cis_ig": "IG2",
+      "nist_800_53": [
+        "IR-1",
+        "IR-8"
+      ],
+      "iso_27001": [
+        "A.5.24",
+        "A.5.26"
+      ],
+      "status": "Implemented",
+      "maturity_level": 3,
+      "evidence_provided": true,
+      "evidence_ref": "EVD-2026-017_IRP_v3.2.pdf",
+      "last_reviewed": "2026-09-30",
+      "days_since_review": 69,
+      "owner": "Incident Response",
+      "compensating_control": "",
+      "notes": "IRP and ransomware/BEC playbooks updated Q3 2026",
+      "effective_credit": 0.85,
+      "inherent_risk": 60.0,
+      "residual_risk": 9.0,
+      "risk_tier": "Low",
+      "flags": []
+    },
+    {
+      "control_id": "CTL-RS-02",
+      "title": "Annual Incident Response Tabletop Exercises",
+      "nist_csf_function": "RS",
+      "nist_csf_function_name": "Respond",
+      "nist_csf_subcategory": "RS.MA-04",
+      "cis_control": "CIS 17.7",
+      "cis_ig": "IG2",
+      "nist_800_53": [
+        "IR-3"
+      ],
+      "iso_27001": [
+        "A.5.24"
+      ],
+      "status": "Not Implemented",
+      "maturity_level": 0,
+      "evidence_provided": false,
+      "evidence_ref": "",
+      "last_reviewed": "2025-11-01",
+      "days_since_review": 402,
+      "owner": "Incident Response",
+      "compensating_control": "",
+      "notes": "Last tabletop exercise was over 18 months ago; none run in 2026",
+      "effective_credit": 0.0,
+      "inherent_risk": 48.0,
+      "residual_risk": 48.0,
+      "risk_tier": "High",
+      "flags": []
+    },
+    {
+      "control_id": "CTL-RS-03",
+      "title": "Automated Containment & Account Isolation",
+      "nist_csf_function": "RS",
+      "nist_csf_function_name": "Respond",
+      "nist_csf_subcategory": "RS.MI-01",
+      "cis_control": "CIS 17.6",
+      "cis_ig": "IG3",
+      "nist_800_53": [
+        "IR-4"
+      ],
+      "iso_27001": [
+        "A.5.26"
+      ],
+      "status": "Partial",
+      "maturity_level": 2,
+      "evidence_provided": true,
+      "evidence_ref": "EVD-2026-019_EDR_Isolation_SOP.md",
+      "last_reviewed": "2026-10-05",
+      "days_since_review": 64,
+      "owner": "SecOps",
+      "compensating_control": "",
+      "notes": "Manual host isolation works; automated IdP session revocation pending",
+      "effective_credit": 0.5,
+      "inherent_risk": 48.0,
+      "residual_risk": 24.0,
+      "risk_tier": "Medium",
+      "flags": []
+    },
+    {
+      "control_id": "CTL-RS-04",
+      "title": "Post-Incident Lessons Learned & Regulatory Reporting",
+      "nist_csf_function": "RS",
+      "nist_csf_function_name": "Respond",
+      "nist_csf_subcategory": "RS.CO-02",
+      "cis_control": "CIS 17.8",
+      "cis_ig": "IG2",
+      "nist_800_53": [
+        "IR-4",
+        "IR-6"
+      ],
+      "iso_27001": [
+        "A.5.27"
+      ],
+      "status": "Implemented",
+      "maturity_level": 3,
+      "evidence_provided": true,
+      "evidence_ref": "EVD-2026-020_RCA_And_Breach_SLA.pdf",
+      "last_reviewed": "2026-08-22",
+      "days_since_review": 108,
+      "owner": "Legal & GRC",
+      "compensating_control": "",
+      "notes": "RCA template and 72-hour notification workflow documented",
+      "effective_credit": 0.85,
+      "inherent_risk": 32.0,
+      "residual_risk": 4.8,
+      "risk_tier": "Low",
+      "flags": []
+    },
+    {
+      "control_id": "CTL-RC-01",
+      "title": "Immutable & Offline Backup Architecture",
+      "nist_csf_function": "RC",
+      "nist_csf_function_name": "Recover",
+      "nist_csf_subcategory": "RC.RP-03",
+      "cis_control": "CIS 11.4",
+      "cis_ig": "IG1",
+      "nist_800_53": [
+        "CP-9"
+      ],
+      "iso_27001": [
+        "A.8.13"
+      ],
+      "status": "Verified",
+      "maturity_level": 4,
+      "evidence_provided": true,
+      "evidence_ref": "EVD-2026-021_Backup_Immutability.json",
+      "last_reviewed": "2026-11-12",
+      "days_since_review": 26,
+      "owner": "Infrastructure",
+      "compensating_control": "",
+      "notes": "3-2-1 backups with S3 Object Lock and separate admin IdP",
+      "effective_credit": 1.0,
+      "inherent_risk": 80.0,
+      "residual_risk": 0.0,
+      "risk_tier": "Compliant",
+      "flags": []
+    },
+    {
+      "control_id": "CTL-RC-02",
+      "title": "Periodic Backup Restoration Testing",
+      "nist_csf_function": "RC",
+      "nist_csf_function_name": "Recover",
+      "nist_csf_subcategory": "RC.RP-04",
+      "cis_control": "CIS 11.5",
+      "cis_ig": "IG1",
+      "nist_800_53": [
+        "CP-9(1)",
+        "CP-4"
+      ],
+      "iso_27001": [
+        "A.8.13"
+      ],
+      "status": "Not Implemented",
+      "maturity_level": 0,
+      "evidence_provided": false,
+      "evidence_ref": "",
+      "last_reviewed": "2026-02-14",
+      "days_since_review": 297,
+      "owner": "Infrastructure",
+      "compensating_control": "Automated backup checksum verification daily",
+      "notes": "Backups run daily but no documented restore drill performed in 2026",
+      "effective_credit": 0.0,
+      "inherent_risk": 80.0,
+      "residual_risk": 64.0,
+      "risk_tier": "High",
+      "flags": [
+        "Compensating Control Applied"
+      ]
+    },
+    {
+      "control_id": "CTL-RC-03",
+      "title": "Disaster Recovery Plan (DRP) & Failover Validation",
+      "nist_csf_function": "RC",
+      "nist_csf_function_name": "Recover",
+      "nist_csf_subcategory": "RC.RP-01",
+      "cis_control": "CIS 11.1",
+      "cis_ig": "IG2",
+      "nist_800_53": [
+        "CP-2",
+        "CP-10"
+      ],
+      "iso_27001": [
+        "A.5.29",
+        "A.5.30"
+      ],
+      "status": "Partial",
+      "maturity_level": 2,
+      "evidence_provided": true,
+      "evidence_ref": "EVD-2026-023_DRP_Draft_2026.pdf",
+      "last_reviewed": "2026-09-10",
+      "days_since_review": 89,
+      "owner": "Infrastructure",
+      "compensating_control": "",
+      "notes": "DRP documented for Tier-1 ERP; failover test not yet executed",
+      "effective_credit": 0.5,
+      "inherent_risk": 60.0,
+      "residual_risk": 30.0,
+      "risk_tier": "Medium",
+      "flags": []
+    },
+    {
+      "control_id": "CTL-RC-04",
+      "title": "Recovery Communication & Crisis Continuity",
+      "nist_csf_function": "RC",
+      "nist_csf_function_name": "Recover",
+      "nist_csf_subcategory": "RC.CO-03",
+      "cis_control": "CIS 17.5",
+      "cis_ig": "IG3",
+      "nist_800_53": [
+        "CP-2",
+        "IR-6"
+      ],
+      "iso_27001": [
+        "A.5.29"
+      ],
+      "status": "Implemented",
+      "maturity_level": 3,
+      "evidence_provided": true,
+      "evidence_ref": "EVD-2026-024_Crisis_Comms_Kit.pdf",
+      "last_reviewed": "2026-10-18",
+      "days_since_review": 51,
+      "owner": "Corporate Comms",
+      "compensating_control": "",
+      "notes": "Out-of-band SMS/status templates verified",
+      "effective_credit": 0.85,
+      "inherent_risk": 24.0,
+      "residual_risk": 3.6,
+      "risk_tier": "Low",
+      "flags": []
+    }
+  ],
+  "poam": [
+    {
+      "poam_id": "POAM-001",
+      "control_id": "CTL-GV-04",
+      "control_title": "Third-Party & Supply Chain Risk Management",
+      "nist_csf_subcategory": "GV.SC-06",
+      "cis_control": "CIS 15.2",
+      "cis_ig": "IG2",
+      "risk_tier": "Critical",
+      "residual_risk": 80.0,
+      "current_status": "Not Implemented",
+      "owner": "Procurement & GRC",
+      "gap_summary": "Status: Not Implemented (Maturity 0/4)",
+      "recommended_action": "Implement a formal TPRM workflow requiring annual security questionnaires, SOC 2 reviews, and breach notification SLAs for Tier-1 vendors.",
+      "sla_days": 30,
+      "due_date": "2027-01-07",
+      "flags": []
+    },
+    {
+      "poam_id": "POAM-002",
+      "control_id": "CTL-RC-02",
+      "control_title": "Periodic Backup Restoration Testing",
+      "nist_csf_subcategory": "RC.RP-04",
+      "cis_control": "CIS 11.5",
+      "cis_ig": "IG1",
+      "risk_tier": "High",
+      "residual_risk": 64.0,
+      "current_status": "Not Implemented",
+      "owner": "Infrastructure",
+      "gap_summary": "Status: Not Implemented (Maturity 0/4)",
+      "recommended_action": "Schedule and document quarterly bare-metal/VM and database restore tests verifying RTO and RPO compliance.",
+      "sla_days": 60,
+      "due_date": "2027-02-06",
+      "flags": [
+        "Compensating Control Applied"
+      ]
+    },
+    {
+      "poam_id": "POAM-003",
+      "control_id": "CTL-ID-03",
+      "control_title": "Data Classification & Sensitive Data Mapping",
+      "nist_csf_subcategory": "ID.AM-07",
+      "cis_control": "CIS 3.1",
+      "cis_ig": "IG1",
+      "risk_tier": "High",
+      "residual_risk": 48.0,
+      "current_status": "Ad Hoc",
+      "owner": "Data Governance",
+      "gap_summary": "Status: Ad Hoc (Maturity 1/4)",
+      "recommended_action": "Publish a 4-tier data classification standard and inventory all repositories storing Restricted or Confidential data.",
+      "sla_days": 60,
+      "due_date": "2027-02-06",
+      "flags": []
+    },
+    {
+      "poam_id": "POAM-004",
+      "control_id": "CTL-RS-02",
+      "control_title": "Annual Incident Response Tabletop Exercises",
+      "nist_csf_subcategory": "RS.MA-04",
+      "cis_control": "CIS 17.7",
+      "cis_ig": "IG2",
+      "risk_tier": "High",
+      "residual_risk": 48.0,
+      "current_status": "Not Implemented",
+      "owner": "Incident Response",
+      "gap_summary": "Status: Not Implemented (Maturity 0/4)",
+      "recommended_action": "Conduct an annual cross-functional IR tabletop exercise and track resulting improvement actions to closure.",
+      "sla_days": 60,
+      "due_date": "2027-02-06",
+      "flags": []
+    },
+    {
+      "poam_id": "POAM-005",
+      "control_id": "CTL-DE-03",
+      "control_title": "SIEM Correlation Rules & Anomaly Alerting",
+      "nist_csf_subcategory": "DE.AE-02",
+      "cis_control": "CIS 8.11",
+      "cis_ig": "IG2",
+      "risk_tier": "Medium",
+      "residual_risk": 32.0,
+      "current_status": "Partial",
+      "owner": "SecOps",
+      "gap_summary": "Status: Partial (Maturity 2/4)",
+      "recommended_action": "Deploy version-controlled SIEM detection rules mapped to MITRE ATT&CK and establish daily alert triage SLAs.",
+      "sla_days": 90,
+      "due_date": "2027-03-08",
+      "flags": []
+    },
+    {
+      "poam_id": "POAM-006",
+      "control_id": "CTL-GV-02",
+      "control_title": "Enterprise Risk Management & Risk Register",
+      "nist_csf_subcategory": "GV.RM-01",
+      "cis_control": "CIS 17.1",
+      "cis_ig": "IG2",
+      "risk_tier": "Medium",
+      "residual_risk": 32.0,
+      "current_status": "Partial",
+      "owner": "GRC Team",
+      "gap_summary": "Status: Partial (Maturity 2/4)",
+      "recommended_action": "Establish a centralized risk register with standardized impact/likelihood scoring and quarterly risk committee reviews.",
+      "sla_days": 90,
+      "due_date": "2027-03-08",
+      "flags": []
+    },
+    {
+      "poam_id": "POAM-007",
+      "control_id": "CTL-PR-02",
+      "control_title": "Least Privilege & Periodic User Access Reviews",
+      "nist_csf_subcategory": "PR.AA-05",
+      "cis_control": "CIS 6.8",
+      "cis_ig": "IG2",
+      "risk_tier": "Medium",
+      "residual_risk": 32.0,
+      "current_status": "Partial",
+      "owner": "IAM & GRC",
+      "gap_summary": "Status: Partial (Maturity 2/4)",
+      "recommended_action": "Automate quarterly HR-to-IAM access reconciliation and enforce 24-hour termination revocation SLAs.",
+      "sla_days": 90,
+      "due_date": "2027-03-08",
+      "flags": [
+        "Compensating Control Applied"
+      ]
+    },
+    {
+      "poam_id": "POAM-008",
+      "control_id": "CTL-PR-03",
+      "control_title": "Encryption at Rest & in Transit",
+      "nist_csf_subcategory": "PR.DS-01",
+      "cis_control": "CIS 3.10",
+      "cis_ig": "IG2",
+      "risk_tier": "Medium",
+      "residual_risk": 30.0,
+      "current_status": "Implemented",
+      "owner": "Cloud Engineering",
+      "gap_summary": "Status: Implemented (Maturity 3/4); Evidence missing for claimed implementation",
+      "recommended_action": "Upload verifiable audit evidence (Verify TLS 1.2+ for all external/internal sensitive traffic and AES-256 disk/database encryption with managed KMS keys.) and confirm control effectiveness.",
+      "sla_days": 90,
+      "due_date": "2027-03-08",
+      "flags": [
+        "Unverified Claim"
+      ]
+    },
+    {
+      "poam_id": "POAM-009",
+      "control_id": "CTL-RC-03",
+      "control_title": "Disaster Recovery Plan (DRP) & Failover Validation",
+      "nist_csf_subcategory": "RC.RP-01",
+      "cis_control": "CIS 11.1",
+      "cis_ig": "IG2",
+      "risk_tier": "Medium",
+      "residual_risk": 30.0,
+      "current_status": "Partial",
+      "owner": "Infrastructure",
+      "gap_summary": "Status: Partial (Maturity 2/4)",
+      "recommended_action": "Update the enterprise DRP with current dependencies and conduct an annual Tier-1 failover exercise.",
+      "sla_days": 90,
+      "due_date": "2027-03-08",
+      "flags": []
+    },
+    {
+      "poam_id": "POAM-010",
+      "control_id": "CTL-DE-04",
+      "control_title": "Continuous Threat Intelligence & Detection Tuning",
+      "nist_csf_subcategory": "DE.AE-06",
+      "cis_control": "CIS 13.7",
+      "cis_ig": "IG3",
+      "risk_tier": "Medium",
+      "residual_risk": 27.0,
+      "current_status": "Ad Hoc",
+      "owner": "Threat Intel / SecOps",
+      "gap_summary": "Status: Ad Hoc (Maturity 1/4)",
+      "recommended_action": "Integrate curated IOC feeds into SIEM/EDR and run quarterly detection validation tests against high-priority ATT&CK techniques.",
+      "sla_days": 90,
+      "due_date": "2027-03-08",
+      "flags": []
+    },
+    {
+      "poam_id": "POAM-011",
+      "control_id": "CTL-PR-04",
+      "control_title": "Network Segmentation & Baseline Hardening",
+      "nist_csf_subcategory": "PR.IR-01",
+      "cis_control": "CIS 12.2",
+      "cis_ig": "IG2",
+      "risk_tier": "Medium",
+      "residual_risk": 25.6,
+      "current_status": "Partial",
+      "owner": "Network Engineering",
+      "gap_summary": "Status: Partial (Maturity 2/4)",
+      "recommended_action": "Enforce default-deny inter-VLAN ACLs, isolate management interfaces, and apply CIS configuration baselines via GPO/Ansible.",
+      "sla_days": 90,
+      "due_date": "2027-03-08",
+      "flags": [
+        "Compensating Control Applied"
+      ]
+    },
+    {
+      "poam_id": "POAM-012",
+      "control_id": "CTL-ID-02",
+      "control_title": "Authorized Software & SaaS Inventory",
+      "nist_csf_subcategory": "ID.AM-02",
+      "cis_control": "CIS 2.1",
+      "cis_ig": "IG1",
+      "risk_tier": "Medium",
+      "residual_risk": 24.0,
+      "current_status": "Partial",
+      "owner": "IT Operations",
+      "gap_summary": "Status: Partial (Maturity 2/4)",
+      "recommended_action": "Maintain an approved software catalog and schedule monthly EDR/MDM audits to flag unauthorized or EOL software.",
+      "sla_days": 90,
+      "due_date": "2027-03-08",
+      "flags": []
+    },
+    {
+      "poam_id": "POAM-013",
+      "control_id": "CTL-RS-03",
+      "control_title": "Automated Containment & Account Isolation",
+      "nist_csf_subcategory": "RS.MI-01",
+      "cis_control": "CIS 17.6",
+      "cis_ig": "IG3",
+      "risk_tier": "Medium",
+      "residual_risk": 24.0,
+      "current_status": "Partial",
+      "owner": "SecOps",
+      "gap_summary": "Status: Partial (Maturity 2/4)",
+      "recommended_action": "Implement and test rapid host-isolation and identity session-revocation playbooks across EDR and IdP platforms.",
+      "sla_days": 90,
+      "due_date": "2027-03-08",
+      "flags": []
+    },
+    {
+      "poam_id": "POAM-014",
+      "control_id": "CTL-DE-01",
+      "control_title": "Centralized Audit Log Collection & Retention",
+      "nist_csf_subcategory": "DE.CM-01",
+      "cis_control": "CIS 8.2",
+      "cis_ig": "IG1",
+      "risk_tier": "Low",
+      "residual_risk": 16.0,
+      "current_status": "Implemented",
+      "owner": "SecOps",
+      "gap_summary": "Status: Implemented (Maturity 3/4); Last reviewed 251 days ago",
+      "recommended_action": "Re-validate control and refresh audit evidence (Verify Syslog, Windows Security, firewall, and cloud audit logs forward to a central SIEM with >= 90 days hot / 1 year cold retention.).",
+      "sla_days": 180,
+      "due_date": "2027-06-06",
+      "flags": [
+        "Stale Evidence"
+      ]
+    },
+    {
+      "poam_id": "POAM-015",
+      "control_id": "CTL-ID-04",
+      "control_title": "Continuous Vulnerability Scanning & Prioritization",
+      "nist_csf_subcategory": "ID.RA-01",
+      "cis_control": "CIS 7.5",
+      "cis_ig": "IG2",
+      "risk_tier": "Low",
+      "residual_risk": 12.0,
+      "current_status": "Implemented",
+      "owner": "SecOps",
+      "gap_summary": "Status: Implemented (Maturity 3/4)",
+      "recommended_action": "Enable authenticated weekly vulnerability scans across all subnets and enforce 14-day Critical / 30-day High remediation SLAs.",
+      "sla_days": 180,
+      "due_date": "2027-06-06",
+      "flags": []
+    },
+    {
+      "poam_id": "POAM-016",
+      "control_id": "CTL-ID-01",
+      "control_title": "Enterprise Hardware Asset Inventory",
+      "nist_csf_subcategory": "ID.AM-01",
+      "cis_control": "CIS 1.1",
+      "cis_ig": "IG1",
+      "risk_tier": "Low",
+      "residual_risk": 9.6,
+      "current_status": "Implemented",
+      "owner": "IT Infrastructure",
+      "gap_summary": "Status: Implemented (Maturity 3/4)",
+      "recommended_action": "Deploy automated asset discovery integrated with MDM/DHCP/cloud APIs and reconcile unmanaged devices weekly.",
+      "sla_days": 180,
+      "due_date": "2027-06-06",
+      "flags": []
+    },
+    {
+      "poam_id": "POAM-017",
+      "control_id": "CTL-RS-01",
+      "control_title": "Incident Response Plan & Runbooks",
+      "nist_csf_subcategory": "RS.MA-01",
+      "cis_control": "CIS 17.4",
+      "cis_ig": "IG2",
+      "risk_tier": "Low",
+      "residual_risk": 9.0,
+      "current_status": "Implemented",
+      "owner": "Incident Response",
+      "gap_summary": "Status: Implemented (Maturity 3/4)",
+      "recommended_action": "Maintain an executive-approved IRP with step-by-step containment playbooks and out-of-band communication contacts.",
+      "sla_days": 180,
+      "due_date": "2027-06-06",
+      "flags": []
+    },
+    {
+      "poam_id": "POAM-018",
+      "control_id": "CTL-GV-03",
+      "control_title": "Cybersecurity Roles, Responsibilities & Authorities",
+      "nist_csf_subcategory": "GV.RR-02",
+      "cis_control": "CIS 17.2",
+      "cis_ig": "IG1",
+      "risk_tier": "Low",
+      "residual_risk": 5.4,
+      "current_status": "Implemented",
+      "owner": "IT Governance",
+      "gap_summary": "Status: Implemented (Maturity 3/4)",
+      "recommended_action": "Document and communicate a formal RACI matrix assigning control ownership and incident escalation authority.",
+      "sla_days": 180,
+      "due_date": "2027-06-06",
+      "flags": []
+    },
+    {
+      "poam_id": "POAM-019",
+      "control_id": "CTL-RS-04",
+      "control_title": "Post-Incident Lessons Learned & Regulatory Reporting",
+      "nist_csf_subcategory": "RS.CO-02",
+      "cis_control": "CIS 17.8",
+      "cis_ig": "IG2",
+      "risk_tier": "Low",
+      "residual_risk": 4.8,
+      "current_status": "Implemented",
+      "owner": "Legal & GRC",
+      "gap_summary": "Status: Implemented (Maturity 3/4)",
+      "recommended_action": "Formalize mandatory post-incident review templates and legal notification decision trees for all Sev-1/Sev-2 incidents.",
+      "sla_days": 180,
+      "due_date": "2027-06-06",
+      "flags": []
+    },
+    {
+      "poam_id": "POAM-020",
+      "control_id": "CTL-RC-04",
+      "control_title": "Recovery Communication & Crisis Continuity",
+      "nist_csf_subcategory": "RC.CO-03",
+      "cis_control": "CIS 17.5",
+      "cis_ig": "IG3",
+      "risk_tier": "Low",
+      "residual_risk": 3.6,
+      "current_status": "Implemented",
+      "owner": "Corporate Comms",
+      "gap_summary": "Status: Implemented (Maturity 3/4)",
+      "recommended_action": "Create pre-approved crisis communication templates and an out-of-band status notification channel.",
+      "sla_days": 180,
+      "due_date": "2027-06-06",
+      "flags": []
+    }
+  ]
+}

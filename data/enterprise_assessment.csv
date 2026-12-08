@@ -1,0 +1,25 @@
+control_id,status,maturity_level,evidence_provided,evidence_ref,last_reviewed,owner,compensating_control,notes
+CTL-GV-01,Verified,4,true,EVD-2026-001_InfoSec_Policy_v4.pdf,2026-10-15,CISO Office,,Board-ratified policy signed Oct 2026
+CTL-GV-02,Partial,2,true,EVD-2026-002_Risk_Register_Draft.xlsx,2026-09-20,GRC Team,,Spreadsheet register exists; lacks quarterly exec sign-off
+CTL-GV-03,Implemented,3,true,EVD-2026-003_Security_RACI_2026.pdf,2026-08-12,IT Governance,,RACI published on intranet; annual refresh scheduled
+CTL-GV-04,Not Implemented,0,false,,2026-01-10,Procurement & GRC,,No formal Tier-1 vendor security review or SOC 2 tracking
+CTL-ID-01,Implemented,3,true,EVD-2026-005_CMDB_Reconciliation.csv,2026-11-01,IT Infrastructure,,96% workstation/server coverage via automated MDM+cloud sync
+CTL-ID-02,Partial,2,true,EVD-2026-006_Software_Inventory_Q3.csv,2026-09-05,IT Operations,,Workstations inventoried; Linux server packages partially tracked
+CTL-ID-03,Ad Hoc,1,false,,2026-06-15,Data Governance,,Draft classification tiers exist but repositories are untagged
+CTL-ID-04,Implemented,3,true,EVD-2026-008_Vuln_Scan_Nov2026.pdf,2026-11-28,SecOps,,Weekly authenticated scans active; 30-day SLA enforced
+CTL-PR-01,Verified,4,true,EVD-2026-009_IdP_MFA_Policy_Export.json,2026-11-18,IAM Team,,100% FIDO2/TOTP MFA enforced across SSO and VPN
+CTL-PR-02,Partial,2,true,EVD-2026-010_Q3_UAR_Summary.pdf,2026-10-02,IAM & GRC,Monthly privileged group review by IT Ops,Automated UAR covers Finance/ERP; engineering cloud roles pending
+CTL-PR-03,Implemented,3,false,,2026-10-20,Cloud Engineering,,Team asserts AES-256 and TLS 1.2+ active; audit evidence not yet uploaded
+CTL-PR-04,Partial,2,true,EVD-2026-012_Firewall_VLAN_Review.pdf,2026-07-14,Network Engineering,Host-based firewall policies on Tier-1 servers,DMZ segmented; legacy flat subnet remains in Branch-B
+CTL-DE-01,Implemented,3,true,EVD-2026-013_SIEM_Ingest_Health.png,2026-04-01,SecOps,,Syslog and AD logs ingested; evidence older than 180 days needs refresh
+CTL-DE-02,Verified,4,true,EVD-2026-014_EDR_Coverage_Report.csv,2026-11-25,SecOps,,99.2% active EDR coverage with tamper protection enabled
+CTL-DE-03,Partial,2,true,EVD-2026-015_SIEM_Rules_Catalog.json,2026-10-10,SecOps,,Core auth rules live; lateral movement detections in backlog
+CTL-DE-04,Ad Hoc,1,false,,2026-08-01,Threat Intel / SecOps,,Ad-hoc IOC lookups only; no scheduled purple-team testing
+CTL-RS-01,Implemented,3,true,EVD-2026-017_IRP_v3.2.pdf,2026-09-30,Incident Response,,IRP and ransomware/BEC playbooks updated Q3 2026
+CTL-RS-02,Not Implemented,0,false,,2025-11-01,Incident Response,,Last tabletop exercise was over 18 months ago; none run in 2026
+CTL-RS-03,Partial,2,true,EVD-2026-019_EDR_Isolation_SOP.md,2026-10-05,SecOps,,Manual host isolation works; automated IdP session revocation pending
+CTL-RS-04,Implemented,3,true,EVD-2026-020_RCA_And_Breach_SLA.pdf,2026-08-22,Legal & GRC,,RCA template and 72-hour notification workflow documented
+CTL-RC-01,Verified,4,true,EVD-2026-021_Backup_Immutability.json,2026-11-12,Infrastructure,,3-2-1 backups with S3 Object Lock and separate admin IdP
+CTL-RC-02,Not Implemented,0,false,,2026-02-14,Infrastructure,Automated backup checksum verification daily,Backups run daily but no documented restore drill performed in 2026
+CTL-RC-03,Partial,2,true,EVD-2026-023_DRP_Draft_2026.pdf,2026-09-10,Infrastructure,,DRP documented for Tier-1 ERP; failover test not yet executed
+CTL-RC-04,Implemented,3,true,EVD-2026-024_Crisis_Comms_Kit.pdf,2026-10-18,Corporate Comms,,Out-of-band SMS/status templates verified
