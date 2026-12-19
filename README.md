@@ -1,5 +1,7 @@
 # GRC NIST Control Audit Framework
 
+<img width="1328" height="977" alt="GRC NIST Control Audit Framework" src="https://github.com/user-attachments/assets/da5dbab1-2aab-4e8e-b6ff-b922000d5554" />
+
 A zero-dependency Python CLI compliance assessment, quantitative risk-scoring, and remediation workflow framework that maps baseline enterprise IT controls across **NIST CSF 2.0**, **CIS Critical Security Controls v8 (IG1–IG3)**, **NIST SP 800-53 Rev. 5**, and **ISO/IEC 27001:2022**.
 
 Designed for Cybersecurity, GRC, and Internal Audit teams who need repeatable control readiness scoring, automated evidence-integrity checks, and prioritized **Plan of Action & Milestones (POA&M)** deliverables without relying on manual spreadsheet formulas.
